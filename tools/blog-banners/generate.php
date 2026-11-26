@@ -35,7 +35,7 @@ $ICONS = [
 ];
 // keyword -> icon for feature items (first match wins)
 $KEYMAP = [
-    'fewer|eliminat|reduce|lower|minimal|zero'=>'checkc', 'secur|cyber|authentic|safe'=>'shield', 'migrat'=>'migrate', 'cloud'=>'cloud', 'voice|conversational'=>'mic',
+    'fewer|eliminat|reduce|lower|minimal|zero'=>'checkc', 'secur|cyber|authentic|safe'=>'shield', 'migrat'=>'migrate', 'cloud'=>'cloud', '\bvoice|conversational'=>'mic',
     'test|qa\b|bug|quality|validat|accurate'=>'checkc', 'speed|fast|loading|vitals'=>'speed',
     'api|integrat|connect|sync|link'=>'link', 'local|nearby|google business|route|citation|delhi'=>'pin',
     'social|engag|influenc|community|hashtag|review'=>'like', 'ads\b|campaign|ppc|advertis|pay-per|broad'=>'broadcast',

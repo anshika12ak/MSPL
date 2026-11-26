@@ -12,6 +12,22 @@ if (!function_exists('local_blog_image')) {
 
 $blogs = [
     [
+        "title" => "How Business Process Automation Helps Companies Reduce Operational Costs",
+        "excerpt" => "Business process automation helps companies reduce repetitive tasks, improve team productivity, minimise manual errors, and streamline daily operations. Discover how customised software solutions can simplify business workflows, improve operational efficiency, and support long-term growth.",
+        "date" => "November 26, 2026",
+        "category" => "Technology",
+        "img" => "assets/image/blog-banners/business-process-automation-benefits.jpg",
+        "link" => "business-process-automation-benefits",
+    ],
+    [
+        "title" => "Best CRM Software Services in Dubai for Business Growth",
+        "excerpt" => "Explore CRM software services in Dubai to automate sales, manage customer data, improve follow-ups and build custom CRM solutions with Mithila Softech.",
+        "date" => "November 24, 2026",
+        "category" => "Technology",
+        "img" => "assets/image/blog-banners/best-crm-software-services-in-dubai.jpg",
+        "link" => "best-crm-software-services-in-dubai",
+    ],
+    [
         "title" => "How Australian Businesses Can Modernise Legacy Software for Better Performance",
         "excerpt" => "Outdated software can slow business growth. Discover how Australian companies can modernise legacy systems, improve workflows and build more efficient digital operations.",
         "date" => "November 21, 2026",
