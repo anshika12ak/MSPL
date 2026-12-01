@@ -12,6 +12,14 @@ if (!function_exists('local_blog_image')) {
 
 $blogs = [
     [
+        "title" => "How to Choose the Right Software Development Partner for Your Business in Australia",
+        "excerpt" => "Choosing the right software development partner can help Australian businesses streamline operations, improve customer experiences, and scale efficiently. Learn what to evaluate before investing in custom software development.",
+        "date" => "December 1, 2026",
+        "category" => "Technology",
+        "img" => "assets/image/blog-banners/choose-software-development-partner-australia.jpg",
+        "link" => "choose-software-development-partner-australia",
+    ],
+    [
         "title" => "How Custom Inventory Management Software Helps Dubai Businesses Reduce Stock Losses and Improve Efficiency",
         "excerpt" => "Discover how custom inventory management software helps Dubai businesses track stock in real time, reduce errors, improve purchasing decisions and manage inventory more efficiently.",
         "date" => "November 28, 2026",
