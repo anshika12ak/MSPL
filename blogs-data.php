@@ -12,6 +12,14 @@ if (!function_exists('local_blog_image')) {
 
 $blogs = [
     [
+        "title" => "How Custom Inventory Management Software Helps Dubai Businesses Reduce Stock Losses and Improve Efficiency",
+        "excerpt" => "Discover how custom inventory management software helps Dubai businesses track stock in real time, reduce errors, improve purchasing decisions and manage inventory more efficiently.",
+        "date" => "November 28, 2026",
+        "category" => "Technology",
+        "img" => "assets/image/blog-banners/custom-inventory-management-software-dubai.jpg",
+        "link" => "custom-inventory-management-software-dubai",
+    ],
+    [
         "title" => "How Business Process Automation Helps Companies Reduce Operational Costs",
         "excerpt" => "Business process automation helps companies reduce repetitive tasks, improve team productivity, minimise manual errors, and streamline daily operations. Discover how customised software solutions can simplify business workflows, improve operational efficiency, and support long-term growth.",
         "date" => "November 26, 2026",
