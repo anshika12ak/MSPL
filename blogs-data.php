@@ -12,6 +12,14 @@ if (!function_exists('local_blog_image')) {
 
 $blogs = [
     [
+        "title" => "How Dubai Businesses Can Build Smarter Digital Operations with Custom Software",
+        "excerpt" => "Discover how custom software solutions help Dubai businesses streamline operations, automate everyday processes, improve customer experiences, and support long-term business growth through scalable digital technologies.",
+        "date" => "December 5, 2026",
+        "category" => "Technology",
+        "img" => "assets/image/blog-banners/custom-software-development-solutions-dubai.jpg",
+        "link" => "custom-software-development-solutions-dubai",
+    ],
+    [
         "title" => "How to Choose the Right Software Development Partner for Your Business in Australia",
         "excerpt" => "Choosing the right software development partner can help Australian businesses streamline operations, improve customer experiences, and scale efficiently. Learn what to evaluate before investing in custom software development.",
         "date" => "December 1, 2026",
