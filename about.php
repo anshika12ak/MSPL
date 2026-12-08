@@ -57,7 +57,7 @@ $testimonials = [
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="icon" href="assets/image/favicon.jpg" type="image/jpeg">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css?v=20261118b">
+    <link rel="stylesheet" href="assets/css/style.css?v=<?php echo time(); ?>">
     <style>
         /* --- HERO STYLES --- */
         .srv-hero-wrapper {
@@ -220,24 +220,6 @@ $testimonials = [
         }
         
 
-        /* Testimonials Section */
-        .testimonials-slider-wrapper { position: relative; margin-top: 24px; display: flex; align-items: center; gap: 20px; }
-        .testimonials-track { flex: 1 1 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; overflow: visible; padding: 10px 0; }
-        .testimonials-track::-webkit-scrollbar { display: none; }
-        .testimonials-track .testimonial-card { min-width: 0; margin-bottom: 0; }
-        .testimonial-view-more-side { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; padding: 10px 0; }
-        .testimonial-card { background: #ffffff; border: 1px solid rgba(0,0,0,0.05); border-radius: 24px; padding: 36px 26px; box-shadow: 0 12px 34px -12px rgba(0,0,0,0.08); transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease; position: relative; overflow: hidden; display: flex; flex-direction: column; }
-        .testimonial-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(29, 78, 158, 0.12); border-color: var(--blue); }
-        .quote-icon { position: absolute; top: -10px; right: 20px; font-size: 8rem; color: rgba(29, 78, 158, 0.05); font-family: Georgia, serif; line-height: 1; pointer-events: none; }
-        .testimonial-text { font-size: 1.02rem; color: var(--muted); line-height: 1.7; margin-bottom: 26px; position: relative; z-index: 2; flex-grow: 1; }
-        .testimonial-author { display: flex; align-items: center; gap: 16px; position: relative; z-index: 2; }
-        .author-avatar { width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, var(--green), var(--blue)); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem; box-shadow: 0 4px 10px rgba(29, 78, 158, 0.3); }
-        .author-info h4 { margin: 0 0 4px 0; font-size: 1rem; color: var(--text); font-weight: 800; }
-        .author-info span { font-size: 0.85rem; color: var(--blue); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
-        .reviewer-company { display: flex; align-items: center; gap: 8px; margin-top: 6px; color: var(--muted); font-size: 0.8rem; font-weight: 600; }
-        .reviewer-company img { width: 28px; height: 28px; object-fit: contain; border-radius: 4px; }
-        .reviewer-role { margin-top: 4px; color: var(--muted); font-size: 0.8rem; font-weight: 500; }
-
         .content-container h2 span, .content-container h3 span { background: linear-gradient(135deg, var(--green) 0%, var(--blue) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
         
         .reveal { opacity: 0; transform: translateY(36px) scale(0.96); transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: var(--delay, 0s); }
@@ -251,15 +233,8 @@ $testimonials = [
             .service-features-grid { gap: 20px; }
             .feature-card { padding: 24px; }
             .values-track .feature-card { width: 280px; min-width: 280px; }
-            .testimonials-slider-wrapper { flex-direction: column; align-items: stretch; }
-            .testimonials-track { grid-template-columns: 1fr; }
-            .testimonials-track .testimonial-card { min-width: 0; }
-            .testimonial-view-more-side { justify-content: center; }
         }
         @media (max-width: 991px) {
-            .testimonials-slider-wrapper { flex-direction: column; align-items: stretch; }
-            .testimonials-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .testimonial-view-more-side { justify-content: center; }
             .mission-vision-grid {
                 display: grid !important;
                 grid-template-columns: 1fr !important;
@@ -274,9 +249,6 @@ $testimonials = [
                 padding: 30px 20px !important;
                 display: block !important;
             }
-        }
-        @media (max-width: 768px) {
-            .testimonials-track { grid-template-columns: 1fr; }
         }
     </style>
     <meta name="description" content="Learn about Mithila Softech, a trusted IT company offering CRM, ERP, and innovative software solutions for global businesses.">
@@ -476,70 +448,102 @@ include 'heropage.php';
     </div>
 </section>
 
-<section class="content-section" style="padding-top: 40px;">
-    <div class="page-orb orb-1"></div>
-    <div class="page-orb orb-2"></div>
-    <div class="container content-container" style="position: relative; z-index: 2;">
+<?php
+    $googleReviewsUrl = "https://www.google.com/search?kgmid=/g/11jyz0dkq2&hl=en-IN&q=Mithila+Softech&shem=epsd1,esd2e,ltae,rimspwouoe&shndl=30&source=sh/x/loc/osrp/m5/1&kgs=3d630f2ec21d4450&utm_source=epsd1,esd2e,ltae,rimspwouoe,sh/x/loc/osrp/m5/1";
+    $googleGIcon = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.45a5.52 5.52 0 0 1-2.39 3.62v3.01h3.87c2.26-2.08 3.56-5.15 3.56-8.66Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3.01c-1.07.72-2.44 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.28v3.1A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.28 14.28A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.28v-3.1H1.28A12 12 0 0 0 0 12c0 1.94.46 3.77 1.28 5.38l4-3.1Z"/><path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.58 1.8l3.43-3.43C17.94 1.19 15.23 0 12 0A12 12 0 0 0 1.28 6.62l4 3.1C6.23 6.88 8.88 4.77 12 4.77Z"/></svg>';
+    $visibleTestimonials = array_slice($testimonials, 0, 3);
+?>
+<section class="ms-testimonials-section" id="testimonials">
+    <div class="mst-container">
+        <div class="mst-heading">
+            <span class="mst-eyebrow">
+                <span class="mst-google-icon"><?php echo $googleGIcon; ?></span>
+                Google Reviews
+            </span>
+            <h2>What Our Clients <span>Say</span></h2>
+            <p>Real experiences from businesses and clients who have worked with Mithila Softech.</p>
+        </div>
 
-        <div style="margin-top: 40px; margin-bottom: 60px;">
-            <span class="eyebrow reveal">Client Stories</span>
-            <h3 class="reveal" style="transition-delay: 0.05s; margin-top: 10px;">What Our <span>Clients Say</span></h3>
-            <p class="reveal" style="transition-delay: 0.15s;">Don't just take our word for it. Here is what businesses have to say about partnering with Mithila Softech.</p>
-            
-            <div class="testimonials-slider-wrapper reveal" style="transition-delay: 0.25s;">
-                <div class="testimonials-track" id="aboutTestimonialsTrack" style="gap: 20px;">
-                <?php foreach($testimonials as $index => $t): ?>
-                    <article class="testimonial-card testimonial-card-toggle" <?php echo $index >= 3 ? 'hidden' : ''; ?>>
-                        <div class="quote-icon">"</div>
-                        <div class="stars" style="color: #f59e0b; margin-bottom: 14px; display: flex; gap: 3px;">
-                            <?php for($i=0; $i<5; $i++): ?>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-                            <?php endfor; ?>
-                        </div>
-                        <?php 
-                            $text = htmlspecialchars($t['text']);
-                            $limit = 100;
-                            $isLong = strlen($text) > $limit;
-                            $shortText = $isLong ? substr($text, 0, strrpos(substr($text, 0, $limit), ' ')) . '...' : $text;
-                        ?>
-                        <p class="testimonial-text">
-                            <span class="short-text"><?php echo $shortText; ?></span>
-                            <?php if ($isLong): ?>
-                                <span class="full-text" style="display: none;"><?php echo $text; ?></span>
-                                <a href="javascript:void(0);" onclick="this.previousElementSibling.style.display='inline'; this.previousElementSibling.previousElementSibling.style.display='none'; this.style.display='none';" style="color: var(--blue); text-decoration: none; font-weight: 600; margin-left: 5px;">Read more</a>
-                            <?php endif; ?>
-                        </p>
-                        <div class="testimonial-author">
-                            <div class="author-info">
-                                <h4>
-                                    <?php if (!empty($t['link'])): ?>
-                                        <a href="<?php echo htmlspecialchars($t['link']); ?>" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;" title="View original review">
-                                            <?php echo htmlspecialchars($t['name']); ?>
-                                        </a>
-                                    <?php else: ?>
-                                        <?php echo htmlspecialchars($t['name']); ?>
-                                    <?php endif; ?>
-                                </h4>
-                                <?php if (!empty($t['role']) && $t['role'] !== 'Customer'): ?><div class="reviewer-role"><?php echo htmlspecialchars($t['role']); ?></div><?php endif; ?>
-                                <?php if (!empty($t['company_name'])): ?>
-                                    <div class="reviewer-company">
-                                        <?php if (!empty($t['company_logo'])): ?><img src="<?php echo htmlspecialchars($t['company_logo']); ?>" alt="<?php echo htmlspecialchars($t['company_name']); ?> logo" loading="lazy" decoding="async"><?php endif; ?>
-                                        <span><?php echo !empty($t['company_bold']) ? '<strong>' . htmlspecialchars($t['company_name']) . '</strong>' : htmlspecialchars($t['company_name']); ?></span>
-                                    </div>
-                                <?php endif; ?>
-                            </div>
-                        </div>
-                    </article>
-                <?php endforeach; ?>
-                </div>
-                <?php if (count($testimonials) > 3): ?>
-                <div class="testimonial-view-more-side">
-                    <a href="https://www.google.com/search?kgmid=/g/11jyz0dkq2&amp;hl=en-IN&amp;q=Mithila+Softech&amp;shem=epsd1,esd2e,ltae,rimspwouoe&amp;shndl=30&amp;source=sh/x/loc/osrp/m5/1&amp;kgs=3d630f2ec21d4450&amp;utm_source=epsd1,esd2e,ltae,rimspwouoe,sh/x/loc/osrp/m5/1" class="button button-primary" style="border-radius: 999px;" target="_blank" rel="noopener noreferrer">View More</a>
-                </div>
-                <?php endif; ?>
+        <div class="mst-rating-box">
+            <div class="mst-rating-number">4.9</div>
+            <div class="mst-rating-details">
+                <div class="mst-stars" aria-label="4.9 out of 5 stars">&#9733; &#9733; &#9733; &#9733; &#9733;</div>
+                <span>Based on Google Reviews</span>
+            </div>
+            <div class="mst-google-logo">
+                <?php echo $googleGIcon; ?>
+                <span>Google</span>
             </div>
         </div>
 
+        <div class="mst-reviews-grid">
+            <?php foreach ($visibleTestimonials as $t): ?>
+                <?php
+                    $name = trim((string)($t['name'] ?? 'Client'));
+                    $initial = strtoupper(substr($name, 0, 1)) ?: 'C';
+                    $subtitle = !empty($t['company_name']) ? $t['company_name'] : (!empty($t['role']) && $t['role'] !== 'Customer' ? $t['role'] : 'Google Review');
+                    $rawText = (string)($t['text'] ?? '');
+                    $safeText = htmlspecialchars($rawText);
+                    $limit = 165;
+                    $isLong = strlen($rawText) > $limit;
+                    $cutPos = $isLong ? strrpos(substr($rawText, 0, $limit), ' ') : false;
+                    $shortText = $isLong ? htmlspecialchars(substr($rawText, 0, $cutPos !== false ? $cutPos : $limit)) . '...' : $safeText;
+                    $reviewLink = !empty($t['link']) ? htmlspecialchars($t['link']) : '';
+                ?>
+                <article class="mst-review-card">
+                    <div class="mst-card-top">
+                        <div class="mst-client">
+                            <div class="mst-avatar" aria-hidden="true"><?php echo htmlspecialchars($initial); ?></div>
+                            <div class="mst-client-meta">
+                                <h4>
+                                    <?php if ($reviewLink): ?>
+                                        <a href="<?php echo $reviewLink; ?>" target="_blank" rel="noopener noreferrer" title="View original review"><?php echo htmlspecialchars($name); ?></a>
+                                    <?php else: ?>
+                                        <?php echo htmlspecialchars($name); ?>
+                                    <?php endif; ?>
+                                </h4>
+                                <span><?php echo htmlspecialchars($subtitle); ?></span>
+                            </div>
+                        </div>
+                        <div class="mst-google-small" aria-hidden="true"><?php echo $googleGIcon; ?></div>
+                    </div>
+
+                    <div class="mst-stars-small" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+
+                    <p class="mst-review-text">
+                        <span class="mst-short-text"><?php echo $shortText; ?></span>
+                        <?php if ($isLong): ?>
+                            <span class="mst-full-text" style="display: none;"><?php echo $safeText; ?></span>
+                            <button type="button" class="mst-read-toggle" aria-expanded="false" onclick="const p=this.parentElement; const s=p.querySelector('.mst-short-text'); const f=p.querySelector('.mst-full-text'); const open=f.style.display==='inline'; f.style.display=open?'none':'inline'; s.style.display=open?'inline':'none'; this.textContent=open?'Read more':'Read less'; this.setAttribute('aria-expanded', open ? 'false' : 'true');">Read more</button>
+                        <?php endif; ?>
+                    </p>
+
+                    <div class="mst-verified">
+                        <span class="mst-verified-check" aria-hidden="true">&#10003;</span>
+                        <span>Google Review</span>
+                        <?php if ($reviewLink): ?>
+                            <a href="<?php echo $reviewLink; ?>" target="_blank" rel="noopener noreferrer" class="mst-verified-link">View &#8599;</a>
+                        <?php endif; ?>
+                    </div>
+                </article>
+            <?php endforeach; ?>
+        </div>
+
+        <div class="mst-review-cta">
+            <p>Have you worked with Mithila Softech?</p>
+            <a href="<?php echo $googleReviewsUrl; ?>" target="_blank" rel="noopener noreferrer" class="mst-review-btn">
+                <span class="mst-review-btn-icon"><?php echo $googleGIcon; ?></span>
+                View All Google Reviews
+                <span class="mst-arrow" aria-hidden="true">&#8599;</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="content-section" style="padding-top: 24px;">
+    <div class="page-orb orb-1"></div>
+    <div class="page-orb orb-2"></div>
+    <div class="container content-container" style="position: relative; z-index: 2;">
         <div class="cta-box reveal">
             <h3>Ready to partner with us?</h3>
             <p>Let's turn your ideas into digital reality. Reach out to our team to discuss your next big project.</p>
@@ -608,17 +612,6 @@ include 'heropage.php';
           const scrollAmount = card ? (card.offsetWidth + gap) * Math.sign(dir) : dir;
           track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
       }
-  }
-
-  function toggleTestimonials(trackId, button) {
-      const track = document.getElementById(trackId);
-      if (!track) return;
-      const cards = Array.from(track.querySelectorAll('.testimonial-card-toggle'));
-      const expanded = cards.every((card, index) => index < 3 || !card.hidden);
-      cards.forEach((card, index) => {
-          if (index >= 3) card.hidden = expanded;
-      });
-      button.textContent = expanded ? 'View More' : 'View Less';
   }
 
 </script>

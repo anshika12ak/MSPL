@@ -1554,3 +1554,402 @@ body:has(.blog-content-wrap) .blog-content-wrap {
   background: #ffffff !important;
   border-radius: 0 !important;
 }
+
+/* =========================================================
+   MITHILA SOFTECH GOOGLE TESTIMONIALS (ZOETIC-STYLE LAYOUT)
+   ========================================================= */
+.ms-testimonials-section {
+    position: relative;
+    width: 100%;
+    padding: 64px 20px !important;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    color: var(--text, #0f172a);
+    overflow: hidden;
+}
+.ms-testimonials-section::before,
+.ms-testimonials-section::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+}
+.ms-testimonials-section::before {
+    width: 460px;
+    height: 460px;
+    top: -220px;
+    left: -180px;
+    background: rgba(29, 78, 158, 0.06);
+    filter: blur(95px);
+}
+.ms-testimonials-section::after {
+    width: 420px;
+    height: 420px;
+    right: -160px;
+    bottom: -220px;
+    background: rgba(152, 55, 212, 0.06);
+    filter: blur(95px);
+}
+.mst-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.mst-heading {
+    max-width: 720px;
+    margin: 0 auto 36px;
+    text-align: center;
+}
+.mst-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 14px;
+    padding: 7px 16px;
+    background: rgba(29, 78, 158, 0.07);
+    border: 1px solid rgba(29, 78, 158, 0.16);
+    border-radius: 999px;
+    color: var(--green, #1D4E9E);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+.mst-google-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+}
+.mst-heading h2 {
+    margin: 0;
+    color: var(--text, #0f172a);
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+.mst-heading h2 span {
+    color: var(--blue, #9837d4);
+}
+.mst-heading p {
+    max-width: 620px;
+    margin: 14px auto 0;
+    color: var(--muted, #64748b);
+    font-size: 1rem;
+    line-height: 1.7;
+}
+.mst-rating-box {
+    max-width: 650px;
+    margin: 0 auto 42px;
+    padding: 20px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    background: #ffffff;
+    border: 1px solid rgba(29, 78, 158, 0.14);
+    border-radius: 18px;
+    box-shadow: 0 14px 34px -14px rgba(15, 23, 42, 0.12);
+}
+.mst-rating-number {
+    color: var(--text, #0f172a);
+    font-size: 40px;
+    line-height: 1;
+    font-weight: 800;
+}
+.mst-rating-details {
+    padding-left: 24px;
+    border-left: 1px solid rgba(15, 23, 42, 0.12);
+}
+.mst-stars {
+    color: #f59e0b;
+    font-size: 20px;
+    letter-spacing: 2px;
+    line-height: 1;
+}
+.mst-rating-details span {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted, #64748b);
+    font-size: 13px;
+    font-weight: 500;
+}
+.mst-google-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    color: var(--text, #0f172a);
+    font-size: 15px;
+    font-weight: 700;
+}
+.mst-google-logo svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+.mst-reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+.mst-review-card {
+    position: relative;
+    padding: 28px;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid rgba(29, 78, 158, 0.12);
+    border-radius: 18px;
+    box-shadow: 0 12px 30px -14px rgba(15, 23, 42, 0.1);
+    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.mst-review-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(29, 78, 158, 0.4);
+    box-shadow: 0 22px 45px -16px rgba(29, 78, 158, 0.2);
+}
+.mst-review-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 28px;
+    right: 28px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--green, #1D4E9E), var(--blue, #9837d4));
+    border-radius: 0 0 10px 10px;
+}
+.mst-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+.mst-client {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+.mst-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--green, #1D4E9E), var(--blue, #9837d4));
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 800;
+    box-shadow: 0 6px 14px rgba(29, 78, 158, 0.22);
+}
+.mst-client-meta {
+    min-width: 0;
+}
+.mst-client-meta h4 {
+    margin: 0 0 3px;
+    color: var(--text, #0f172a);
+    font-size: 15.5px !important;
+    line-height: 1.25 !important;
+    font-weight: 800;
+}
+.mst-client-meta span {
+    display: block;
+    color: var(--muted, #64748b);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.35;
+}
+.mst-google-small {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 50%;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+}
+.mst-stars-small {
+    margin-bottom: 14px;
+    color: #f59e0b;
+    font-size: 16px;
+    letter-spacing: 2px;
+    line-height: 1;
+}
+.mst-review-text {
+    margin: 0;
+    color: var(--muted, #64748b);
+    font-size: 14.5px !important;
+    line-height: 1.72 !important;
+}
+.mst-read-toggle {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--green, #1D4E9E);
+    font: inherit;
+    font-weight: 700;
+    font-size: 13px;
+    margin-left: 4px;
+    cursor: pointer;
+}
+.mst-read-toggle:hover {
+    color: var(--blue, #9837d4);
+    text-decoration: underline;
+}
+.mst-verified {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 20px;
+    color: var(--muted, #64748b);
+    font-size: 12px;
+    font-weight: 600;
+}
+.mst-verified-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, var(--green, #1D4E9E), var(--blue, #9837d4));
+    border-radius: 50%;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 800;
+}
+.mst-verified-link {
+    margin-left: auto;
+    color: var(--green, #1D4E9E);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.mst-verified-link:hover {
+    color: var(--blue, #9837d4);
+    text-decoration: underline;
+}
+.mst-review-cta {
+    margin-top: 38px;
+    text-align: center;
+}
+.mst-review-cta p {
+    margin: 0 0 14px;
+    color: var(--muted, #64748b);
+    font-size: 13.5px;
+    font-weight: 500;
+}
+.mst-review-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 26px;
+    background: linear-gradient(135deg, var(--green, #1D4E9E) 0%, var(--blue, #9837d4) 100%);
+    border: 1px solid transparent;
+    border-radius: 999px;
+    color: #ffffff !important;
+    font-size: 14.5px;
+    font-weight: 700;
+    text-decoration: none !important;
+    box-shadow: 0 12px 26px -6px rgba(29, 78, 158, 0.35);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.mst-review-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px -6px rgba(152, 55, 212, 0.38);
+}
+.mst-review-btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    background: #ffffff;
+    border-radius: 50%;
+}
+.mst-arrow {
+    margin-left: 2px;
+    font-size: 16px;
+    line-height: 1;
+}
+@media (max-width: 991px) {
+    .ms-testimonials-section {
+        padding: 56px 20px !important;
+    }
+    .mst-reviews-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .mst-review-card:last-child {
+        grid-column: span 2;
+    }
+}
+@media (max-width: 767px) {
+    .ms-testimonials-section {
+        padding: 48px 15px !important;
+    }
+    .mst-heading {
+        margin-bottom: 28px;
+    }
+    .mst-rating-box {
+        flex-wrap: wrap;
+        gap: 14px;
+        padding: 18px;
+        margin-bottom: 28px;
+    }
+    .mst-rating-number {
+        font-size: 32px;
+    }
+    .mst-rating-details {
+        padding-left: 14px;
+    }
+    .mst-google-logo {
+        width: 100%;
+        justify-content: center;
+        margin-left: 0;
+        padding-top: 12px;
+        border-top: 1px solid rgba(15, 23, 42, 0.08);
+    }
+    .mst-reviews-grid {
+        display: flex;
+        overflow-x: auto;
+        gap: 15px;
+        padding: 5px 2px 18px;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+    .mst-reviews-grid::-webkit-scrollbar {
+        display: none;
+    }
+    .mst-review-card {
+        min-width: 86%;
+        min-height: 275px;
+        scroll-snap-align: start;
+    }
+    .mst-review-card:last-child {
+        grid-column: auto;
+    }
+    .mst-review-cta {
+        margin-top: 20px;
+    }
+    .mst-review-btn {
+        width: 100%;
+        max-width: 320px;
+    }
+}
