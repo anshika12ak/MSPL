@@ -51,6 +51,7 @@ $nav_items = [
             ['label' => 'Internships', 'href' => 'internships', 'key' => 'internship']
         ]
     ],
+    ['label' => 'Contact Us', 'href' => 'contact', 'key' => 'contact'],
 ];
 ?>
 <?php if (!in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1']) && !in_array($_SERVER['HTTP_HOST'] ?? '', ['localhost', '127.0.0.1'])): ?>
@@ -128,6 +129,14 @@ $nav_items = [
     }
     .site-nav-main > a:hover, .site-nav-main > a:focus-visible, .site-nav-main > a.is-current, .nav-dropdown > a:hover, .nav-dropdown > a.is-current { color: var(--blue, #9837d4); transform: translateY(-2px); box-shadow: 0 12px 24px rgba(29, 78, 158, 0.12); }
     .site-nav-main > a:hover span, .site-nav-main > a:focus-visible span, .site-nav-main > a.is-current span, .nav-dropdown > a:hover span, .nav-dropdown > a.is-current span { transform: translateX(4px); }
+    /* Desktop menu: logo stays full size, items spread evenly across the full header width */
+    .site-header .brand img { max-width: none; }
+    @media (min-width: 1200px) {
+        .site-header .nav-wrap-header { grid-template-columns: auto 1fr; gap: clamp(28px, 4vw, 90px); }
+        .site-header .nav-wrap-header, .top-bar .top-bar-inner { padding-left: clamp(20px, 4vw, 100px) !important; padding-right: clamp(20px, 4vw, 100px) !important; }
+        .site-header .header-actions { display: none; }
+        .site-header .site-nav-main { justify-content: space-between; gap: 12px; font-size: 15px; }
+    }
     @media (min-width: 1200px) {
         .site-nav-main > a, .nav-dropdown > a, .site-nav-main > a:hover, .site-nav-main > a:focus-visible, .nav-dropdown > a:hover { transform: none !important; box-shadow: none !important; }
         .site-nav-main > a span, .nav-dropdown > a span, .site-nav-main > a:hover span, .site-nav-main > a:focus-visible span, .nav-dropdown > a:hover span { transform: none !important; }
@@ -350,8 +359,8 @@ $nav_items = [
     </div>
 </header>
 
-<!-- Sticky Free Quote Button -->
-<a href="index.php#contact" class="sticky-free-quote" aria-label="Get a Free Quote">Free Quote</a>
+<!-- Sticky Contact Us Button -->
+<a href="index.php#contact" class="sticky-free-quote" aria-label="Contact Us">Contact Us</a>
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {

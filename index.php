@@ -782,12 +782,21 @@ $testimonials = [
                     <div class="gp-card reveal" style="--delay: 0.2s; background: #ffffff; border: 1px solid rgba(0,0,0,0.05); border-radius: 16px; padding: 24px 20px; text-align: center; box-shadow: 0 8px 20px rgba(0,0,0,0.04); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; overflow: hidden;">
                         <div class="gp-gradient-line" style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(135deg, var(--green) 0%, var(--blue) 100%);"></div>
                         <div class="gp-icon" style="margin-bottom: 12px; transition: transform 0.4s ease; animation: gpUpDownBlink 1.5s infinite ease-in-out 0.4s;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></div>
+                        <h3 style="font-size: 1.15rem; color: var(--text); margin-bottom: 8px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px;">Bangalore <span class="gp-blink-dot" title="Active Office"></span></h3>
+                        <p style="color: var(--muted); font-size: 0.9rem; line-height: 1.5; margin: 0;">Vaishnavi Tech Park, Ambalipura / Bellandur Gate, Sy. No. 16/1 and 17/2, Bangalore South, Karnataka, India - 560103</p>
+                    </div>
+                    <!-- Location 4 -->
+                    <div class="gp-card reveal" style="--delay: 0.3s; background: #ffffff; border: 1px solid rgba(0,0,0,0.05); border-radius: 16px; padding: 24px 20px; text-align: center; box-shadow: 0 8px 20px rgba(0,0,0,0.04); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; overflow: hidden;">
+                        <div class="gp-gradient-line" style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(135deg, var(--green) 0%, var(--blue) 100%);"></div>
+                        <div class="gp-icon" style="margin-bottom: 12px; transition: transform 0.4s ease; animation: gpUpDownBlink 1.5s infinite ease-in-out 0.6s;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></div>
                         <h3 style="font-size: 1.15rem; color: var(--text); margin-bottom: 8px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px;">Sheridan, USA <span class="gp-blink-dot" title="Active Office"></span></h3>
                         <p style="color: var(--muted); font-size: 0.9rem; line-height: 1.5; margin: 0;">Sheridan, Wyoming<br>USA</p>
                     </div>
                 </div>
             </div>
             <style>
+                /* All 4 offices in one row on laptops and desktops */
+                @media (min-width: 992px) { .global-presence-section .global-presence-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; padding-left: 0 !important; padding-right: 0 !important; } }
                 .gp-card:hover { transform: translateY(-8px) scale(1.02) !important; box-shadow: 0 15px 35px rgba(29, 78, 158, 0.12) !important; border-color: rgba(29, 78, 158, 0.2) !important; }
                 .gp-card:hover .gp-icon { transform: scale(1.15) rotate(5deg) !important; }
                 .gp-blink-dot { display: inline-block; width: 8px; height: 8px; background-color: #22c55e; border-radius: 50%; box-shadow: 0 0 0 rgba(34, 197, 94, 0.4); animation: gpPulse 2s infinite; }
