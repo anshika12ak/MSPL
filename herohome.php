@@ -7,7 +7,7 @@
 $logo = $hero_logo ?? 'assets/image/round.jpg';
 
 $chips = $hero_chips ?? [
-  ['label' => 'Web Development', 'dot' => '#38bdf8', 'style' => 'top: 15%; left: 10%;', 'delay' => '0.65s'],
+  ['label' => 'Software Development', 'dot' => '#38bdf8', 'style' => 'top: 15%; left: 10%;', 'delay' => '0.65s'],
   ['label' => 'Mobile Apps', 'dot' => '#60a5fa', 'style' => 'bottom: 20%; left: 5%;', 'delay' => '0.77s'],
   ['label' => 'Recruitment Services', 'dot' => '#3b82f6', 'style' => 'top: 25%; right: -5%;', 'delay' => '0.89s'],
   ['label' => 'Digital Marketing', 'dot' => '#2563eb', 'style' => 'bottom: 10%; right: 5%;', 'delay' => '1.01s']
@@ -15,7 +15,7 @@ $chips = $hero_chips ?? [
 
 $badge_text = $hero_badge ?? 'Your Growth. Our Technology.';
 $title_text = $hero_title ?? 'Transforming Ideas into <span class="hero-headline-bold">Digital <span class="hero-headline-accent">Success</span></span>';
-$sub_text   = $hero_subtext ?? 'At Mithila Softech, we don\'t just build solutions - we create impact. Whether it\'s web development, digital marketing, or hiring the right talent, we empower you to lead in the digital world. Innovate. Execute. Dominate.';
+$sub_text   = $hero_subtext ?? 'At Mithila Softech, we don\'t just build solutions - we create impact. Whether it\'s Software Development, digital marketing, or hiring the right talent, we empower you to lead in the digital world. Innovate. Execute. Dominate.';
 $heading_tag = $hero_heading_tag ?? 'h1';
 ?>
 
