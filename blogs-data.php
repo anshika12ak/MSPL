@@ -12,6 +12,14 @@ if (!function_exists('local_blog_image')) {
 
 $blogs = [
     [
+        "title" => "Why Website Accessibility Matters for Australian Businesses: Building Inclusive Digital Experiences",
+        "excerpt" => "Discover why website accessibility is essential for Australian businesses and how inclusive design, clear navigation, readable content and accessible features create better digital experiences for every visitor.",
+        "date" => "December 15, 2026",
+        "category" => "Technology",
+        "img" => "assets/image/blog-banners/accessible-website-development-australia.jpg",
+        "link" => "accessible-website-development-australia",
+    ],
+    [
         "title" => "How to Choose the Best Software Development Company in Dubai for Long-Term Success",
         "excerpt" => "Choosing a software development company involves more than comparing prices and project timelines. Explore the importance of technical expertise, secure coding practices, software quality, integration capabilities and long-term support when selecting a development partner in Dubai.",
         "date" => "December 10, 2026",

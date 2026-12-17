@@ -494,84 +494,123 @@ $title = 'Software Testing Services India | Top QA Company - Mithila Softech';
             flex-shrink: 0;
         }
 
-        /* --- 6-STAGE TESTING PROCESS --- */
-        .process-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 28px;
+        /* --- 6-STAGE TESTING LIFECYCLE: ring navigator + one open stage --- */
+        #testing-process { overflow: hidden; background: radial-gradient(circle at 26% 52%, #ece2fd 0%, rgba(236, 226, 253, 0) 36%), radial-gradient(circle at 100% 0%, #f3ecff 0%, rgba(243, 236, 255, 0) 34%), #ffffff; }
+        #testing-process .eyebrow { border: 0 !important; background: #e6e4fb !important; color: #1e1b6b !important; }
+        #testing-process .section-title span { background: linear-gradient(90deg, #3b1a86 0%, #8a2fc4 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        #testing-process .section-head { max-width: 1000px; margin: 0 auto 36px; }
+        .qa-flow { --qa-dwell: 2.8s; --qa-turn: 0deg; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 40px; max-width: 1280px; margin: 0 auto; }
+
+        /* Ring */
+        .qa-ring { position: relative; width: min(100% - 190px, 460px); margin: 0 auto; }
+        .qa-ring::before { content: ""; position: absolute; z-index: -1; inset: -10%; background: radial-gradient(#b9a5e6 1.3px, transparent 1.5px) 0 0 / 18px 18px; -webkit-mask: radial-gradient(circle, #000 20%, transparent 68%); mask: radial-gradient(circle, #000 20%, transparent 68%); opacity: 0.7; }
+        .qa-ring { isolation: isolate; }
+        .qa-ring svg { display: block; width: 100%; height: auto; overflow: visible; }
+        .qa-ring-arc { fill: none; stroke: #a9bbdf; stroke-width: 2.5; stroke-linecap: round; }
+        .qa-ring-lit { fill: none; stroke: url(#qaGrad); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: opacity 0.4s ease, stroke-dashoffset 0s 0.4s; }
+        .qa-ring-lit.is-lit { opacity: 1; stroke-dashoffset: 0; transition: opacity 0.1s ease, stroke-dashoffset 0.4s ease-in-out; }
+        /* The wheel turns one step per stage; the numbers turn back by the same angle to stay upright */
+        .qa-ring-wheel { transform-origin: 260px 260px; transform: rotate(calc(var(--qa-turn) * -1)); transition: transform 0.6s cubic-bezier(0.45, 0, 0.2, 1); }
+        .qa-ring-node { cursor: pointer; }
+        .qa-ring-node circle { fill: url(#qaBlue); stroke: #ffffff; stroke-width: 6; filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.2)); }
+        .qa-ring-node.is-alt circle { fill: url(#qaPurple); }
+        .qa-ring-dot { --qa-size: 1; transform-box: fill-box; transform-origin: center; transform: rotate(var(--qa-turn)) scale(var(--qa-size)); transition: transform 0.6s cubic-bezier(0.45, 0, 0.2, 1); }
+        .qa-ring-dot text { fill: #ffffff; font-size: 25px; font-weight: 800; }
+        .qa-ring-node:hover .qa-ring-dot { --qa-size: 1.08; }
+        .qa-ring-node.is-active .qa-ring-dot { --qa-size: 1.26; }
+        .qa-ring-label { fill: #64748b; font-size: 20px; font-weight: 600; cursor: pointer; transition: opacity 0.2s ease; }
+        .qa-ring-label:hover, .qa-ring-label:first-child { fill: #3b1a86; font-weight: 800; }
+        .qa-ring-labels.is-turning .qa-ring-label { opacity: 0; }
+        .qa-ring-pulse { transform-box: fill-box; transform-origin: center; opacity: 0; fill: var(--qa-secondary); }
+        .qa-ring-hub { fill: url(#qaHub); filter: drop-shadow(0 16px 28px rgba(80, 40, 170, 0.35)); }
+        .qa-ring-hub-icon { fill: none; stroke: #ffffff; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+        .qa-ring-hub-title { fill: #ffffff; font-size: 38px; font-weight: 800; }
+        .qa-ring-hub-text { fill: #ffffff; font-size: 23px; font-weight: 700; }
+        .qa-ring-hub-gear { transform-origin: 12px 10px; }
+        .qa-ring-orbit { fill: none; stroke: #2b2f86; stroke-width: 2; stroke-dasharray: 5 5; opacity: 0.75; transform-origin: 260px 260px; }
+
+        /* Open stage: plain text on the page, no box */
+        .qa-icon { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+        .qa-panel + .qa-panel { margin-top: 40px; }
+        .qa-panel-top { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+        .qa-panel-num { font-size: clamp(3.6rem, 6vw, 5.4rem); font-weight: 900; line-height: 0.9; letter-spacing: -0.05em; padding-right: 0.06em; background: linear-gradient(135deg, var(--qa-primary) 0%, var(--qa-secondary) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .qa-panel-icon { color: var(--qa-secondary-dark); line-height: 0; }
+        .qa-panel-icon .qa-icon { width: 52px; height: 52px; stroke-width: 1.3; }
+        #testing-process .qa-panel h3 { margin: 0 0 18px !important; font-size: clamp(1.5rem, 2.3vw, 2.1rem) !important; font-weight: 800; line-height: 1.2 !important; letter-spacing: -0.02em; color: #1b1464; text-align: left; text-wrap: balance; }
+        .qa-panel ul { list-style: none; margin: 0; padding: 0; }
+        .qa-panel li { display: flex; gap: 12px; margin: 0 0 12px; font-size: 1.05rem; line-height: 1.5; color: #334155; }
+        .qa-panel li .qa-icon { flex: 0 0 22px; width: 22px; height: 22px; margin-top: 2px; color: var(--qa-secondary); stroke-width: 2; }
+        .qa-panel-add { margin: 18px 0 0; padding-left: 14px; border-left: 4px solid var(--qa-secondary); font-size: 0.98rem; line-height: 1.5; color: #5b1f86; }
+
+        /* Stage rail: doubles as the timer */
+        .qa-rail { display: none; gap: 8px; margin-bottom: 26px; }
+        .qa-rail [role="tab"] { flex: 1; padding: 8px 0 4px; border: 0; background: none; font: inherit; font-size: 0.9rem; font-weight: 700; color: #64748b; text-align: left; cursor: pointer; }
+        .qa-rail button:hover, .qa-rail button[aria-selected="true"] { color: #3b1a86; }
+        .qa-rail button:focus-visible { outline: 3px solid var(--qa-secondary); outline-offset: 3px; border-radius: 4px; }
+        .qa-rail { align-items: flex-start; }
+        .qa-rail-tabs { display: flex; flex: 1; gap: 8px; }
+        .qa-rail .qa-rail-toggle { width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: #e6e4fb; color: #3b1a86; line-height: 0; cursor: pointer; }
+        .qa-rail-toggle svg { width: 16px; height: 16px; fill: currentColor; }
+        .qa-rail-toggle .qa-play, .qa-flow.is-paused .qa-rail-toggle .qa-stop { display: none; }
+        .qa-flow.is-paused .qa-rail-toggle .qa-play { display: inline; }
+        .qa-rail i { display: block; height: 5px; margin-bottom: 6px; border-radius: 5px; background: #dcd6ee; overflow: hidden; }
+        .qa-rail i::after { content: ""; display: block; height: 100%; border-radius: 5px; background: linear-gradient(90deg, var(--qa-primary), var(--qa-secondary)); transform: scaleX(0); transform-origin: left; }
+        .qa-rail .is-done i::after, .qa-rail [aria-selected="true"] i::after { transform: none; }
+
+        /* With the script running, stages share one spot and only the active one shows */
+        .qa-flow.is-ready .qa-rail { display: flex; }
+        .qa-flow.is-ready .qa-panels { display: grid; }
+        .qa-flow.is-ready .qa-panel { grid-area: 1 / 1; margin: 0; visibility: hidden; opacity: 0; transition: opacity 0.2s ease, visibility 0s 0.2s; }
+        .qa-flow.is-ready .qa-panel.is-active { visibility: visible; opacity: 1; transition: opacity 0.2s ease 0.1s, visibility 0s; }
+
+        /* Key enhancements: one quiet line under the cycle */
+        .qa-extras { display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)); gap: 32px; align-items: start; max-width: 1280px; margin: 44px auto 0; padding-top: 28px; border-top: 2px solid #e3d8f5; }
+        #testing-process .qa-extras h3 { margin: 0 !important; font-size: 1.2rem !important; font-weight: 800; line-height: 1.35 !important; color: #3b1a86; text-align: left; }
+        .qa-extra { display: flex; gap: 12px; align-items: flex-start; }
+        .qa-extra .qa-icon { flex: 0 0 32px; width: 32px; height: 32px; stroke-width: 1.5; color: var(--qa-secondary-dark); transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.3s ease; }
+        .qa-extra h4 { margin: 0 0 3px; font-size: 1rem; font-weight: 800; line-height: 1.3; color: #1b1464; text-align: left; transition: color 0.3s ease; }
+        #testing-process .qa-extra p { margin: 0; font-size: 0.92rem !important; line-height: 1.5 !important; color: #475569; }
+        .qa-extra.is-active .qa-icon { transform: scale(1.25); color: var(--qa-secondary); }
+        .qa-extra.is-active h4 { color: var(--qa-secondary-dark); }
+
+        /* Motion (skipped entirely for reduced-motion visitors, who move through stages by clicking) */
+        @media (prefers-reduced-motion: no-preference) {
+            .qa-flow.is-ready .qa-ring { opacity: 0; transform: scale(0.8) rotate(-60deg); }
+            .qa-flow.is-ready.is-in .qa-ring { opacity: 1; transform: none; transition: opacity 0.5s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+            .qa-flow.is-in .qa-ring-orbit { animation: qaSpin 24s linear infinite; }
+            .qa-flow.is-in .qa-ring-hub-gear { animation: qaSpin 7s linear infinite; }
+            .qa-flow.is-in .qa-ring-pulse { animation: qaPulse 1.6s ease-out infinite; }
+            .qa-flow.is-in .qa-panel.is-active .qa-panel-num { animation: qaRise 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+            .qa-flow.is-in .qa-panel.is-active .qa-panel-icon { animation: qaPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.08s backwards; }
+            .qa-flow.is-in .qa-panel.is-active h3 { animation: qaRise 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.05s backwards; }
+            .qa-flow.is-in .qa-panel.is-active li { animation: qaSlide 0.35s cubic-bezier(0.22, 1, 0.36, 1) calc(0.1s + var(--k) * 0.06s) backwards; }
+            .qa-flow.is-in .qa-panel.is-active .qa-panel-add { animation: qaSlide 0.35s cubic-bezier(0.22, 1, 0.36, 1) 0.35s backwards; }
+            .qa-rail [aria-selected="true"] i::after { transform: scaleX(0); animation: qaTime var(--qa-dwell) linear forwards paused; }
+            .qa-flow.is-playing .qa-rail [aria-selected="true"] i::after { animation-play-state: running; }
         }
-        .process-card {
-            background: var(--qa-card);
-            border: 1px solid var(--qa-line);
-            border-radius: 20px;
-            padding: 34px 28px;
-            box-shadow: var(--qa-shadow);
-            position: relative;
-            z-index: 1;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.4s ease;
-            --hover-grad: linear-gradient(135deg, var(--qa-primary) 0%, var(--qa-primary-dark) 100%);
+        @media (prefers-reduced-motion: reduce) {
+            .qa-flow *, .qa-extras * { transition: none !important; }
+            .qa-rail .qa-rail-toggle { display: none; }
         }
-        .process-card:nth-child(even) {
-            --hover-grad: linear-gradient(135deg, var(--qa-secondary) 0%, var(--qa-secondary-dark) 100%);
+        @keyframes qaSpin { to { transform: rotate(360deg); } }
+        @keyframes qaTime { to { transform: scaleX(1); } }
+        @keyframes qaPulse { 0% { opacity: 0.4; transform: scale(1.1); } 100% { opacity: 0; transform: scale(1.95); } }
+        @keyframes qaPop { from { opacity: 0; transform: scale(0.5) rotate(-20deg); } }
+        @keyframes qaRise { from { opacity: 0; transform: translateY(26px); } }
+        @keyframes qaSlide { from { opacity: 0; transform: translateX(28px); } }
+
+        @media (min-width: 992px) {
+            #testing-process { padding: 48px 0 !important; }
         }
-        .process-card::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: var(--hover-grad);
-            opacity: 0;
-            transition: opacity 0.4s ease;
-            z-index: -1;
+        @media (max-width: 1199px) {
+            .qa-flow { grid-template-columns: minmax(0, 1fr); gap: 34px; max-width: 620px; }
+            .qa-ring { width: min(100% - 220px, 400px); }
+            .qa-extras { grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 620px; margin-top: 34px; }
         }
-        .process-card:hover {
-            transform: translateY(-8px);
-            box-shadow: var(--qa-shadow-hover);
-            border-color: transparent;
-        }
-        .process-card:hover::before {
-            opacity: 1;
-        }
-        .process-step-num {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            background: var(--hover-grad);
-            color: #ffffff;
-            font-weight: 800;
-            font-size: 1.15rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 6px 16px rgba(29, 78, 158, 0.2);
-            transition: transform 0.35s ease, background 0.35s ease;
-        }
-        .process-card:hover .process-step-num {
-            background: rgba(255, 255, 255, 0.25) !important;
-            transform: scale(1.1) rotate(-8deg);
-        }
-        .process-card h3 {
-            font-size: 1.25rem;
-            font-weight: 800;
-            color: var(--qa-text);
-            margin: 0;
-            transition: color 0.35s ease;
-        }
-        .process-card p {
-            font-size: 0.95rem;
-            color: var(--qa-muted);
-            line-height: 1.65;
-            margin: 0;
-            transition: color 0.35s ease;
-        }
-        .process-card:hover h3 {
-            color: #ffffff;
-        }
-        .process-card:hover p {
-            color: rgba(255, 255, 255, 0.88);
+        @media (max-width: 640px) {
+            .qa-ring { width: min(100% - 16px, 320px); }
+            .qa-ring-label { display: none; }
+            .qa-panel li { font-size: 1rem; }
         }
 
         /* --- TECH STACK SECTION --- */
@@ -777,9 +816,6 @@ $title = 'Software Testing Services India | Top QA Company - Mithila Softech';
             .comparison-grid {
                 grid-template-columns: 1fr;
             }
-            .process-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
             .why-choose-list {
                 grid-template-columns: 1fr;
             }
@@ -799,9 +835,6 @@ $title = 'Software Testing Services India | Top QA Company - Mithila Softech';
             .service-features-grid {
                 grid-template-columns: 1fr;
             }
-            .process-grid {
-                grid-template-columns: 1fr;
-            }
             .cta-box {
                 padding: 44px 24px;
                 border-radius: 20px;
@@ -818,7 +851,7 @@ $title = 'Software Testing Services India | Top QA Company - Mithila Softech';
             .page-orb { display: none; }
             .section-head { margin-bottom: 36px; }
             .comparison-grid, .why-choose-list { gap: 20px; }
-            .service-features-grid > *, .comparison-grid > *, .process-grid > *,
+            .service-features-grid > *, .comparison-grid > *,
             .why-choose-list > *, .tech-categories-grid > *, .intro-grid > * { min-width: 0; }
             p, h1, h2, h3, h4, li { overflow-wrap: anywhere; }
         }
@@ -1218,56 +1251,295 @@ include 'heropage.php';
 <section class="content-section bg-alt" id="testing-process">
     <div class="content-container">
         <div class="section-head ms-reveal">
-            <span class="eyebrow">Proven Methodology</span>
-            <h2 class="section-title">Our Structured 6-Stage <span>Testing Lifecycle</span></h2>
+            <span class="eyebrow">QA Methodology</span>
+            <h2 class="section-title">Our Enhanced 6-Stage <span>Testing Lifecycle</span></h2>
             <p class="section-subtitle">
-                An ISTQB-compliant, Agile-aligned quality engineering workflow that delivers 100% visibility, end-to-end traceability, and actionable defect insights.
+                A structured, ISTQB-aligned testing lifecycle with end-to-end QA governance, full requirement traceability, continuous monitoring, and a formal test closure for quality releases.
             </p>
         </div>
 
-        <div class="process-grid">
-            <!-- Stage 1 -->
-            <div class="process-card ms-reveal ms-card-shine ms-delay-1">
-                <div class="process-step-num">01</div>
-                <h3>Requirement Analysis &amp; Scoping</h3>
-                <p>We review your user stories, product requirement documents (PRD), and wireframes to identify edge cases, risk hotspots, and test acceptance criteria.</p>
+        <?php
+        // Line icons, 24x24 viewBox
+        $qa_icons = [
+            'analysis'    => '<path d="M19 10V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6"/><path d="M7 8h8M7 12h4M7 16h3"/><circle cx="16" cy="16" r="3.5"/><path d="m18.6 18.6 2.9 2.9"/>',
+            'calendar'    => '<rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/><path d="m8.5 15.5 2.2 2.2 4.6-4.6"/>',
+            'layers'      => '<path d="m12 3 9 4.7-9 4.7-9-4.7z"/><path d="m3 12.2 9 4.7 9-4.7"/><path d="m3 16.6 9 4.7 9-4.7"/>',
+            'server'      => '<rect x="3" y="3" width="18" height="5" rx="1.5"/><rect x="3" y="9.5" width="18" height="5" rx="1.5"/><rect x="3" y="16" width="18" height="5" rx="1.5"/><path d="M6.5 5.5h.01M6.5 12h.01M6.5 18.5h.01M10 5.5h7M10 12h7M10 18.5h7"/>',
+            'gear'        => '<circle cx="12" cy="12" r="3.2"/><path d="M10.3 2.5h3.4l.5 2.7 1.9.8 2.3-1.6 2.4 2.4-1.6 2.3.8 1.9 2.7.5v3.4l-2.7.5-.8 1.9 1.6 2.3-2.4 2.4-2.3-1.6-1.9.8-.5 2.7h-3.4l-.5-2.7-1.9-.8-2.3 1.6-2.4-2.4 1.6-2.3-.8-1.9-2.7-.5v-3.4l2.7-.5.8-1.9-1.6-2.3 2.4-2.4 2.3 1.6 1.9-.8z" transform="translate(1.1 1.1) scale(.91)"/>',
+            'rocket'      => '<path d="M9 15 6 12c1.2-4.6 5-9.2 15-9-.2 10-4.4 13.8-9 15z"/><circle cx="14.8" cy="9.2" r="1.8"/><path d="M7.5 9H4l-1.5 4L6 12M15 16.5V20l-4 1.5L12 18"/><path d="M5.5 16.5c-1.6.9-2.2 2.8-2.3 4.3 1.5-.1 3.4-.7 4.3-2.3"/>',
+            'clipboard'   => '<rect x="4" y="4.5" width="16" height="17" rx="2"/><path d="M9 6.5h6v-2a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 9 4.5z"/><path d="M8 11h8M8 14.5h8M8 18h5"/>',
+            'chart'       => '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="m6.5 15.5 3.5-4 3 2.5 4.5-5.5M14.5 8.5h3v3"/>',
+            'report'      => '<rect x="3.5" y="2.5" width="17" height="19" rx="2"/><path d="M7.5 7.5h9M7.5 12h9M7.5 16.5h5"/>',
+            'check'       => '<circle cx="12" cy="12" r="9.5"/><path d="m7.8 12.3 2.9 2.9 5.6-6"/>',
+        ];
+        $qa_icon = function ($name) use ($qa_icons) {
+            return '<svg class="qa-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' . $qa_icons[$name] . '</svg>';
+        };
+        $qa_stages = [
+            [
+                'title'  => 'Requirement Analysis &amp; Scoping',
+                'short'  => ['Requirement', 'Analysis'],
+                'icon'   => 'analysis',
+                'points' => [
+                    'Review and analyze requirements (BRD/PRD), clarify gaps.',
+                    'Assess feasibility, risks and testability.',
+                    'Create &amp; maintain RTM (Requirement Traceability Matrix).',
+                ],
+                'badge'  => '<span><b>Addition 1:</b> RTM for full requirement coverage</span>',
+            ],
+            [
+                'title'  => 'Test Planning &amp; Strategy',
+                'short'  => ['Test', 'Planning'],
+                'icon'   => 'calendar',
+                'points' => [
+                    'Define test scope, objectives, approach and test types.',
+                    'Estimate effort, plan resources, timelines, and entry/exit criteria.',
+                    'Identify tools, environments, devices and test metrics.',
+                ],
+            ],
+            [
+                'title'  => 'Test Case Design &amp; Scripting',
+                'short'  => ['Test Case', 'Design'],
+                'icon'   => 'layers',
+                'points' => [
+                    'Design test scenarios and detailed test cases (positive, negative, boundary, integration, compatibility).',
+                    'Prepare test data and automation scripts (as needed).',
+                    'Ensure requirement coverage via RTM.',
+                ],
+            ],
+            [
+                'title'  => 'Environment Setup &amp; Test Data',
+                'short'  => ['Environment', 'Setup'],
+                'icon'   => 'server',
+                'points' => [
+                    'Set up and configure test environments (dev/QA/stage/prod).',
+                    'Prepare and validate test data (realistic and masked).',
+                    'Configure required devices, hardware (e.g., AR/VR), and tools.',
+                    'Perform environment smoke checks and readiness validation.',
+                ],
+            ],
+            [
+                'title'  => 'Test Execution, Monitoring &amp; Defect Management',
+                'short'  => ['Execution &amp;', 'Monitoring'],
+                'icon'   => 'gear',
+                'points' => [
+                    'Execute test cases (functional, integration, system, regression, etc.).',
+                    'Log, track and manage defects in Jira/other tools.',
+                    'Monitor test progress, coverage and defect trends.',
+                    'Perform retesting and regression as per fix releases.',
+                ],
+                'badge'  => '<span><b>Addition 2:</b> Test Monitoring &amp; Control (progress, coverage, defect trends)</span>',
+            ],
+            [
+                'title'  => 'Regression, Test Closure &amp; Release Sign&#8209;Off',
+                'short'  => ['Closure &amp;', 'Sign-Off'],
+                'icon'   => 'rocket',
+                'points' => [
+                    'Execute final regression and validate fixes.',
+                    'Review requirement coverage and open defects.',
+                    'Create Test Summary Report (TSR) with test metrics.',
+                    'Capture lessons learned and provide QA release sign-off.',
+                ],
+                'badge'  => '<span><b>Addition 3:</b> Test Closure &amp; Reporting (TSR, metrics, lessons learned)</span>',
+            ],
+        ];
+        // First value: index of the stage it belongs to
+        $qa_extras = [
+            [0, 'clipboard', 'Requirement Traceability (RTM)', 'Ensures every requirement has complete test coverage.'],
+            [4, 'chart', 'Test Monitoring &amp; Control', 'Tracks execution progress, coverage, blockers and defect trends throughout the cycle.'],
+            [5, 'report', 'Test Closure &amp; Reporting', 'Includes Test Summary Report (TSR), test metrics, open-defect assessment and lessons learned.'],
+        ];
+        // Point on the ring (centre 260,260) for an angle in degrees, clockwise from 3 o'clock
+        $qa_point = function ($deg) {
+            return [round(260 + 215 * cos(deg2rad($deg)), 1), round(260 + 215 * sin(deg2rad($deg)), 1)];
+        };
+        ?>
+        <div class="qa-flow">
+            <div class="qa-ring" aria-hidden="true">
+                <svg viewBox="0 0 520 520" focusable="false">
+                    <defs>
+                        <marker id="qaArrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+                            <path d="M1 1 L9 5 L1 9 Z" fill="#3a62ad"/>
+                        </marker>
+                        <linearGradient id="qaGrad" gradientUnits="userSpaceOnUse" x1="60" y1="60" x2="460" y2="460">
+                            <stop offset="0" stop-color="#1D4E9E"/><stop offset="1" stop-color="#9837d4"/>
+                        </linearGradient>
+                        <linearGradient id="qaBlue" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#4a7bd6"/><stop offset="1" stop-color="#12306b"/>
+                        </linearGradient>
+                        <linearGradient id="qaPurple" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#b565d6"/><stop offset="1" stop-color="#5f1b93"/>
+                        </linearGradient>
+                        <linearGradient id="qaHub" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#3b1a86"/><stop offset="1" stop-color="#8a2fc4"/>
+                        </linearGradient>
+                    </defs>
+                    <?php [$x, $y] = $qa_point(0); ?>
+                    <circle class="qa-ring-pulse" cx="<?php echo $x; ?>" cy="<?php echo $y; ?>" r="38"/>
+                    <g class="qa-ring-wheel">
+                    <?php foreach ($qa_stages as $i => $stage):
+                        $deg = 60 * $i; // stage 01 starts at 3 o'clock, beside the text
+                        $arc_end = implode(' ', $qa_point($deg + 45));
+                    ?>
+                    <path class="qa-ring-arc" marker-end="url(#qaArrow)" d="M<?php echo implode(' ', $qa_point($deg + 14)); ?> A215 215 0 0 1 <?php echo $arc_end; ?>"/>
+                    <path class="qa-ring-lit" pathLength="1" d="M<?php echo implode(' ', $qa_point($deg + 12)); ?> A215 215 0 0 1 <?php echo $arc_end; ?>"/>
+                    <?php endforeach; ?>
+                    <?php foreach ($qa_stages as $i => $stage): [$x, $y] = $qa_point(60 * $i); ?>
+                    <g class="qa-ring-node<?php echo $i % 2 ? ' is-alt' : ''; ?>">
+                        <g class="qa-ring-dot">
+                            <circle cx="<?php echo $x; ?>" cy="<?php echo $y; ?>" r="38"/>
+                            <text x="<?php echo $x; ?>" y="<?php echo $y; ?>" text-anchor="middle" dominant-baseline="central"><?php echo sprintf('%02d', $i + 1); ?></text>
+                        </g>
+                    </g>
+                    <?php endforeach; ?>
+                    </g>
+                    <?php // Six fixed label positions outside the ring; the script swaps the names as the wheel turns ?>
+                    <g class="qa-ring-labels">
+                        <?php foreach ($qa_stages as $i => $stage):
+                            [$x, $y] = $qa_point(60 * $i);
+                            $out = $x > 260 ? 1 : -1;
+                        ?>
+                        <text class="qa-ring-label" text-anchor="<?php echo $out > 0 ? 'start' : 'end'; ?>"><?php foreach ($stage['short'] as $k => $word): ?><tspan x="<?php echo $x + $out * 62; ?>" y="<?php echo $y - 5 + $k * 24; ?>"><?php echo $word; ?></tspan><?php endforeach; ?></text>
+                        <?php endforeach; ?>
+                    </g>
+                    <circle class="qa-ring-orbit" cx="260" cy="260" r="134"/>
+                    <circle class="qa-ring-hub" cx="260" cy="260" r="118"/>
+                    <g class="qa-ring-hub-icon" transform="translate(221 162) scale(3.25)">
+                        <rect x="4" y="4" width="16" height="12" rx="1.5"/><path d="M2 19.5h20"/>
+                        <g class="qa-ring-hub-gear"><circle cx="12" cy="10" r="2"/><path d="M12 6.6V8M12 12v1.4M8.6 10H10M14 10h1.4M9.6 7.6l1 1M13.4 11.4l1 1M9.6 12.4l1-1M13.4 8.6l1-1"/></g>
+                    </g>
+                    <text class="qa-ring-hub-title" x="260" y="282" text-anchor="middle">STLC</text>
+                    <text class="qa-ring-hub-text" x="260" y="316" text-anchor="middle">(6 Stages)</text>
+                </svg>
             </div>
 
-            <!-- Stage 2 -->
-            <div class="process-card ms-reveal ms-card-shine ms-delay-2">
-                <div class="process-step-num">02</div>
-                <h3>Test Planning &amp; Strategy</h3>
-                <p>Our lead QA engineers draft a formal Test Plan detailing testing types, device/browser matrices, automation frameworks, test environments, and sprint milestones.</p>
-            </div>
-
-            <!-- Stage 3 -->
-            <div class="process-card ms-reveal ms-card-shine ms-delay-3">
-                <div class="process-step-num">03</div>
-                <h3>Test Case Design &amp; Scripting</h3>
-                <p>We craft modular test cases with preconditions and expected results, alongside Gherkin BDD scenarios and automated scripts for core user journeys.</p>
-            </div>
-
-            <!-- Stage 4 -->
-            <div class="process-card ms-reveal ms-card-shine ms-delay-4">
-                <div class="process-step-num">04</div>
-                <h3>Environment Setup &amp; Test Data</h3>
-                <p>We configure staging environments, populate sanitized database test fixtures, configure API mock stubs, and connect continuous integration hooks.</p>
-            </div>
-
-            <!-- Stage 5 -->
-            <div class="process-card ms-reveal ms-card-shine ms-delay-5">
-                <div class="process-step-num">05</div>
-                <h3>Execution &amp; Defect Tracking</h3>
-                <p>We run manual exploratory tests and automated suites. Defects are immediately triaged and logged in Jira with severity, console logs, and video captures.</p>
-            </div>
-
-            <!-- Stage 6 -->
-            <div class="process-card ms-reveal ms-card-shine ms-delay-6">
-                <div class="process-step-num">06</div>
-                <h3>Regression &amp; Release Sign-Off</h3>
-                <p>We verify bug resolutions, execute complete regression suites to verify zero collateral breakage, and deliver a comprehensive QA Sign-Off report for production.</p>
+            <div class="qa-detail">
+                <div class="qa-rail">
+                    <div class="qa-rail-tabs" role="tablist" aria-label="Testing lifecycle stages">
+                    <?php foreach ($qa_stages as $i => $stage): $n = sprintf('%02d', $i + 1); ?>
+                    <button type="button" role="tab" aria-controls="qa-panel-<?php echo $i + 1; ?>" aria-selected="false" aria-label="<?php echo $n . '. ' . $stage['title']; ?>"><i></i><?php echo $n; ?></button>
+                    <?php endforeach; ?>
+                    </div>
+                    <button type="button" class="qa-rail-toggle" aria-label="Pause rotation"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="qa-stop" d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/><path class="qa-play" d="M4 2l9 6-9 6z"/></svg></button>
+                </div>
+                <div class="qa-panels">
+                    <?php foreach ($qa_stages as $i => $stage): $n = sprintf('%02d', $i + 1); ?>
+                    <div class="qa-panel" id="qa-panel-<?php echo $i + 1; ?>">
+                        <div class="qa-panel-top">
+                            <span class="qa-panel-num"><?php echo $n; ?></span>
+                            <span class="qa-panel-icon"><?php echo $qa_icon($stage['icon']); ?></span>
+                        </div>
+                        <h3><?php echo $stage['title']; ?></h3>
+                        <ul>
+                            <?php foreach ($stage['points'] as $k => $point): ?>
+                            <li style="--k: <?php echo $k; ?>"><?php echo $qa_icon('check'); ?><span><?php echo $point; ?></span></li>
+                            <?php endforeach; ?>
+                        </ul>
+                        <?php if (!empty($stage['badge'])): ?>
+                        <div class="qa-panel-add"><?php echo $stage['badge']; ?></div>
+                        <?php endif; ?>
+                    </div>
+                    <?php endforeach; ?>
+                </div>
             </div>
         </div>
+
+        <div class="qa-extras">
+            <h3>Key Enhancements<br>(3 Additions)</h3>
+            <?php foreach ($qa_extras as $i => [$extra_stage, $icon, $extra_title, $extra_text]): ?>
+            <div class="qa-extra" data-stage="<?php echo $extra_stage; ?>">
+                <?php echo $qa_icon($icon); ?>
+                <div>
+                    <h4><?php echo $i + 1; ?>. <?php echo $extra_title; ?></h4>
+                    <p><?php echo $extra_text; ?></p>
+                </div>
+            </div>
+            <?php endforeach; ?>
+        </div>
+        <script>
+        (function () {
+            var root = document.querySelector('.qa-flow');
+            if (!root || !('IntersectionObserver' in window)) return;
+            var all = function (sel) { return Array.prototype.slice.call(document.querySelectorAll('#testing-process ' + sel)); };
+            var panels = all('.qa-panel'), tabs = all('.qa-rail [role="tab"]'), nodes = all('.qa-ring-node');
+            var arcs = all('.qa-ring-lit'), extras = all('.qa-extra'), labels = all('.qa-ring-label');
+            var labelBox = root.querySelector('.qa-ring-labels'), toggle = root.querySelector('.qa-rail-toggle'), detail = root.querySelector('.qa-panels');
+            var names = labels.map(function (label) { return Array.prototype.map.call(label.children, function (line) { return line.textContent; }); });
+            var total = tabs.length, current = 0, turn = 0, visible = false, reading = false, paused = false, arrive;
+
+            function light(count) { arcs.forEach(function (a, i) { a.classList.toggle('is-lit', i < count); }); }
+
+            function activate(i) {
+                current = i;
+                light(i);
+                [panels, nodes].forEach(function (set) {
+                    set.forEach(function (el, n) { el.classList.toggle('is-active', n === i); });
+                });
+                tabs.forEach(function (tab, n) {
+                    tab.setAttribute('aria-selected', n === i);
+                    tab.tabIndex = n === i ? 0 : -1;
+                    tab.classList.toggle('is-done', n < i);
+                });
+                labels.forEach(function (label, slot) {
+                    names[(i + slot) % total].forEach(function (word, k) { label.children[k].textContent = word; });
+                });
+                labelBox.classList.remove('is-turning');
+                extras.forEach(function (el) { el.classList.toggle('is-active', +el.dataset.stage === i); });
+            }
+
+            // Turn the wheel the short way round, then open the stage
+            function moveTo(i) {
+                var steps = (i - current + total) % total;
+                if (!steps) return;
+                if (steps > total / 2) steps -= total;
+                clearTimeout(arrive);
+                turn += steps;
+                root.style.setProperty('--qa-turn', turn * 60 + 'deg');
+                labelBox.classList.add('is-turning');
+                current = i;
+                arrive = setTimeout(function () { activate(i); }, 260);
+            }
+
+            function play() { root.classList.toggle('is-playing', visible && !reading && !paused); }
+
+            tabs.forEach(function (tab, i) {
+                tab.addEventListener('click', function () { moveTo(i); });
+                tab.addEventListener('keydown', function (e) {
+                    var step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+                    if (!step) return;
+                    e.preventDefault();
+                    var next = (i + step + tabs.length) % tabs.length;
+                    moveTo(next);
+                    tabs[next].focus();
+                });
+                // The rail bar is the timer: when it is full, move on
+                tab.addEventListener('animationend', function () {
+                    if (i === current) moveTo((i + 1) % total);
+                });
+            });
+            nodes.forEach(function (node, i) { node.addEventListener('click', function () { moveTo(i); }); });
+            labels.forEach(function (label, slot) { label.addEventListener('click', function () { moveTo((current + slot) % total); }); });
+
+            // Waits only while someone is pointing at the text, or after the pause button
+            detail.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { reading = true; play(); } });
+            detail.addEventListener('pointerleave', function () { reading = false; play(); });
+            toggle.addEventListener('click', function () {
+                paused = !paused;
+                root.classList.toggle('is-paused', paused);
+                toggle.setAttribute('aria-label', paused ? 'Resume rotation' : 'Pause rotation');
+                play();
+            });
+
+            panels.forEach(function (panel) { panel.setAttribute('role', 'tabpanel'); });
+            root.classList.add('is-ready');
+            activate(0);
+            new IntersectionObserver(function (entries) {
+                visible = entries[entries.length - 1].isIntersecting;
+                if (visible) root.classList.add('is-in');
+                play();
+            }, { threshold: 0.2 }).observe(root);
+        })();
+        </script>
     </div>
 </section>
 
