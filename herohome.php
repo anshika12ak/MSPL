@@ -7,10 +7,11 @@
 $logo = $hero_logo ?? 'assets/image/round.jpg';
 
 $chips = $hero_chips ?? [
-  ['label' => 'Software Development', 'dot' => '#38bdf8', 'style' => 'top: 15%; left: 10%;', 'delay' => '0.65s'],
-  ['label' => 'Mobile Apps', 'dot' => '#60a5fa', 'style' => 'bottom: 20%; left: 5%;', 'delay' => '0.77s'],
-  ['label' => 'Recruitment Services', 'dot' => '#3b82f6', 'style' => 'top: 25%; right: -5%;', 'delay' => '0.89s'],
-  ['label' => 'Digital Marketing', 'dot' => '#2563eb', 'style' => 'bottom: 10%; right: 5%;', 'delay' => '1.01s']
+  ['label' => 'Software Development', 'dot' => '#38bdf8', 'style' => '--s: -0.309; --c: 0.951;', 'delay' => '0.65s'],
+  ['label' => 'Recruitment Services', 'dot' => '#3b82f6', 'style' => '--s: 0.809; --c: 0.588;', 'delay' => '0.77s'],
+  ['label' => 'Digital Marketing', 'dot' => '#2563eb', 'style' => '--s: 0.809; --c: -0.588;', 'delay' => '0.89s'],
+  ['label' => 'Mobile Apps', 'dot' => '#60a5fa', 'style' => '--s: -0.309; --c: -0.951;', 'delay' => '1.01s'],
+  ['label' => 'QA Testing', 'dot' => '#a78bfa', 'style' => '--s: -1; --c: 0;', 'delay' => '1.13s']
 ];
 
 $badge_text = $hero_badge ?? 'Your Growth. Our Technology.';
@@ -271,10 +272,6 @@ $heading_tag = $hero_heading_tag ?? 'h1';
             gap: 8px;
         }
         .hero-chip-dot { width: 8px; height: 8px; }
-        .hero-visual > .hero-chip:nth-last-of-type(4) { top: 20px !important; left: -10px !important; }
-        .hero-visual > .hero-chip:nth-last-of-type(3) { bottom: 60px !important; left: -10px !important; }
-        .hero-visual > .hero-chip:nth-last-of-type(2) { top: 45px !important; right: -10px !important; }
-        .hero-visual > .hero-chip:nth-last-of-type(1) { bottom: 85px !important; right: -10px !important; }
     }
     @media (max-width: 600px) {
         .hero-circle-outer { width: 230px; height: 230px; }
@@ -282,10 +279,6 @@ $heading_tag = $hero_heading_tag ?? 'h1';
         .hero-visual { height: 280px; }
         .hero-center-card { width: 85px; height: 85px; }
         .hero-chip { display: flex !important; max-width: 120px; padding: 6px 12px; font-size: 0.7rem; gap: 6px; border-radius: 20px; }
-        .hero-visual > .hero-chip:nth-last-of-type(4) { top: 10px !important; left: 0px !important; }
-        .hero-visual > .hero-chip:nth-last-of-type(3) { bottom: 50px !important; left: 0px !important; }
-        .hero-visual > .hero-chip:nth-last-of-type(2) { top: 35px !important; right: 0px !important; }
-        .hero-visual > .hero-chip:nth-last-of-type(1) { bottom: 75px !important; right: 0px !important; }
     }
     @media (max-width: 420px) {
         .hero-visual {
@@ -295,11 +288,21 @@ $heading_tag = $hero_heading_tag ?? 'h1';
         .hero-circle-inner { width: 140px; height: 140px; }
         .hero-center-card { width: 75px; height: 75px; }
         .hero-chip { max-width: 105px; padding: 5px 10px; font-size: 0.65rem; }
-        .hero-visual > .hero-chip:nth-last-of-type(4) { top: 5px !important; left: 5px !important; }
-        .hero-visual > .hero-chip:nth-last-of-type(3) { bottom: 40px !important; left: 5px !important; }
-        .hero-visual > .hero-chip:nth-last-of-type(2) { top: 25px !important; right: 5px !important; }
-        .hero-visual > .hero-chip:nth-last-of-type(1) { bottom: 60px !important; right: 5px !important; }
     }
+    /* Five chips spaced evenly (72 degrees apart) on a ring around the photo; --r is the ring radius */
+    .hero-visual { --r: 225px; }
+    @media (min-width: 992px) and (max-width: 1199px) { .hero-visual { --r: 200px; } .hero-visual > .hero-chip { padding: 10px 16px; font-size: 0.88rem; } }
+    @media (min-width: 992px) and (max-width: 1080px) { .hero-visual { --r: 188px; } .hero-visual > .hero-chip { padding: 9px 14px; font-size: 0.82rem; } }
+    .hero-visual > .hero-chip { left: calc(50% + var(--r) * var(--s)); top: calc(50% - var(--r) * var(--c)); translate: -50% -50%; width: max-content; white-space: nowrap; }
+    @media (max-width: 991px) { .hero-visual { --r: 172px; } }
+    @media (min-width: 768px) and (max-width: 991px) { .hero-chip { padding: 10px 16px; font-size: 0.85rem; } }
+    @media (max-width: 767px) {
+        .hero-visual { --r: 140px; }
+        .hero-visual > .hero-chip { white-space: normal; text-align: center; }
+    }
+    @media (max-width: 600px) { .hero-visual { --r: 128px; } }
+    @media (max-width: 420px) { .hero-visual { --r: 112px; } }
+    @media (max-width: 340px) { .hero-visual > .hero-chip { max-width: 92px; padding: 5px 8px; font-size: 0.6rem; gap: 5px; } }
 </style>
 
 <section class="section hero-wrapper" id="home">

@@ -12,6 +12,14 @@ if (!function_exists('local_blog_image')) {
 
 $blogs = [
     [
+        "title" => "Best QA Testing Services in UK: Ensuring Quality, Security and Performance",
+        "excerpt" => "Discover how professional QA testing services help UK businesses improve software quality, identify technical issues, strengthen security and deliver seamless digital experiences.",
+        "date" => "December 17, 2026",
+        "category" => "Technology",
+        "img" => "assets/image/blog-banners/best-qa-testing-services-in-uk.jpg",
+        "link" => "best-qa-testing-services-in-uk",
+    ],
+    [
         "title" => "Why Website Accessibility Matters for Australian Businesses: Building Inclusive Digital Experiences",
         "excerpt" => "Discover why website accessibility is essential for Australian businesses and how inclusive design, clear navigation, readable content and accessible features create better digital experiences for every visitor.",
         "date" => "December 15, 2026",
