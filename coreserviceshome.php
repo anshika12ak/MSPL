@@ -3,10 +3,20 @@
 
 $core_services = [
   [
-    'title' => 'Web Development',
-    'link' => 'website-design',
-    'desc' => 'Custom websites, e-commerce portals, admin dashboards & PWAs built with modern tech stacks.',
-    'tags' => ['React', 'Next.js', 'WordPress', 'E-Commerce'],
+    'title' => 'Software Development',
+    'link' => 'custom-software',
+    'desc' => 'We build customer portals, online stores and dashboards that connect to your existing systems. Your team can track orders and automate approvals in one place.',
+    'tags' => [
+        'React' => '#03658a',
+        'Node.js' => '#246b33',
+        'Python' => '#34538a',
+        'PostgreSQL' => '#384b78',
+        'MongoDB' => '#00674c',
+        'GraphQL' => '#99256e',
+        'Docker' => '#0056ad',
+        'AWS' => '#914300',
+        'Azure' => '#006e83',
+    ],
     'gradient' => 'linear-gradient(135deg, #1D4E9E 0%, #153a75 100%)',
     // FiGlobe
     'icon' => '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>'
@@ -14,9 +24,18 @@ $core_services = [
   [
     'title' => 'Digital Marketing',
     'link' => 'digital-marketing',
-    'desc' => 'Data-driven SEO, Google Ads, Meta campaigns & social media strategies that convert.',
-    'tags' => ['SEO', 'Google Ads', 'Meta Ads', 'Analytics'],
-    'gradient' => 'linear-gradient(135deg, #662D91 0%, #4c226a 100%)',
+    'desc' => 'We run search and social media campaigns to attract potential customers. We track enquiries and sales to see which ads and landing pages work best.',
+    'tags' => [
+        'Google Ads' => '#244db5',
+        'Meta Ads' => '#5728b7',
+        'GA4' => '#a64600',
+        'Semrush' => '#af3215',
+        'Ahrefs' => '#18569d',
+        'HubSpot' => '#a23235',
+        'Mailchimp' => '#62510a',
+        'Looker Studio' => '#4a4099',
+        'Google Tag Manager' => '#264567',
+    ],
     'gradient' => 'linear-gradient(135deg, #9837d4 0%, #7528a8 100%)',
     // FiTrendingUp
     'icon' => '<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>'
@@ -24,8 +43,16 @@ $core_services = [
   [
     'title' => 'Recruitment Services',
     'link' => 'recruitment-services',
-    'desc' => 'End-to-end IT talent acquisition, executive search, and staffing solutions for growing businesses.',
-    'tags' => ['IT Staffing', 'Executive Search', 'Talent', 'HR'],
+    'desc' => 'We recruit IT specialists and senior leaders for contract and permanent roles. We assess technical skills, shortlist candidates and arrange interviews.',
+    'tags' => [
+        'Indeed' => '#203998',
+        'Naukri' => '#843095',
+        'Monster' => '#792262',
+        'HackerRank' => '#126141',
+        'Codility' => '#983653',
+        'Workable' => '#007067',
+        'LinkedIn Recruiter' => '#004a70',
+    ],
     'gradient' => 'linear-gradient(135deg, #1D4E9E 0%, #153a75 100%)',
     // FiUsers
     'icon' => '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>'
@@ -33,9 +60,8 @@ $core_services = [
   [
     'title' => 'Mobile App Development',
     'link' => 'app-development',
-    'desc' => 'Native Android & iOS apps, cross-platform solutions using React Native & Flutter.',
-    'tags' => ['React Native', 'Flutter', 'Android', 'iOS'],
-    'gradient' => 'linear-gradient(135deg, #662D91 0%, #4c226a 100%)',
+    'desc' => 'We design and build native and cross-platform apps for Android and iOS. We connect apps to your existing services, test key user journeys and support releases to both app stores.',
+    'tags' => ['React Native' => '#03658a', 'Flutter' => '#0056ad', 'Kotlin' => '#5728b7', 'Swift' => '#af3215', 'Firebase' => '#914300', 'Node.js' => '#246b33', 'GraphQL' => '#99256e', 'AWS' => '#914300'],
     'gradient' => 'linear-gradient(135deg, #9837d4 0%, #7528a8 100%)',
     // FiSmartphone
     'icon' => '<rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>'
@@ -43,9 +69,8 @@ $core_services = [
   [
     'title' => 'Custom IT Solutions',
     'link' => 'custom-software',
-    'desc' => 'ERP, CRM, inventory management & bespoke software tailored to your business needs.',
-    'tags' => ['ERP', 'CRM', 'SaaS', 'API'],
-    'gradient' => 'linear-gradient(135deg, #1D4E9E 0%, #4c226a 100%)',
+    'desc' => 'We connect sales, inventory and finance systems so teams can follow an order from enquiry to payment. Custom reports and automated alerts help staff spot stock shortages and overdue invoices.',
+    'tags' => ['Python' => '#34538a', 'GraphQL' => '#99256e', 'PostgreSQL' => '#384b78', 'MongoDB' => '#00674c', 'Azure' => '#006e83', 'Node.js' => '#246b33', 'Docker' => '#0056ad', 'AWS' => '#914300'],
     'gradient' => 'linear-gradient(135deg, #1D4E9E 0%, #7528a8 100%)',
     // FiCpu
     'icon' => '<rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/>'
@@ -68,9 +93,9 @@ $core_services = [
             </p>
         </div>
 
-        <div class="cs-grid">
-            <?php foreach (array_slice($core_services, 0, 3) as $index => $svc): ?>
-                <div class="cs-card cs-reveal" style="--cs-gradient: <?php echo $svc['gradient']; ?>; transition-delay: <?php echo ($index % 3) * 0.1; ?>s;">
+        <div class="core-service-list">
+            <?php foreach (array_slice($core_services, 0, 3) as $svc): ?>
+                <div class="cs-card cs-reveal" style="--cs-gradient: <?php echo $svc['gradient']; ?>;">
 
                     <div class="cs-card-overlay"></div>
                     <div class="cs-card-accent"></div>
@@ -92,9 +117,10 @@ $core_services = [
                         <h3 class="cs-card-title"><a href="<?php echo htmlspecialchars($svc['link'] ?? '#'); ?>" style="text-decoration: none; color: inherit;"><?php echo htmlspecialchars($svc['title']); ?></a></h3>
                         <p class="cs-card-desc"><?php echo htmlspecialchars($svc['desc']); ?></p>
 
+                        <strong class="cs-tools-title">Tools &amp; technologies</strong>
                         <div class="cs-card-tags">
-                            <?php foreach ($svc['tags'] as $tag): ?>
-                                <span class="cs-tag"><?php echo htmlspecialchars($tag); ?></span>
+                            <?php foreach ($svc['tags'] as $tag => $color): ?>
+                                <span class="cs-tag" style="--tag-color: <?= htmlspecialchars($color) ?>"><?= htmlspecialchars($tag) ?></span>
                             <?php endforeach; ?>
                         </div>
                     </div>

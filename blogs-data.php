@@ -12,6 +12,14 @@ if (!function_exists('local_blog_image')) {
 
 $blogs = [
     [
+        "title" => "Best Website Development Services in Australia: Build a Website That Drives Business Growth",
+        "excerpt" => "Looking for the best website development services in Australia? Discover how professional website development, responsive design, custom functionality and SEO-friendly solutions can help businesses strengthen their online presence and generate more customers.",
+        "date" => "December 19, 2026",
+        "category" => "Technology",
+        "img" => "assets/image/blog-banners/best-new-website-development-services-in-australia.jpg",
+        "link" => "best-new-website-development-services-in-australia",
+    ],
+    [
         "title" => "Best QA Testing Services in UK: Ensuring Quality, Security and Performance",
         "excerpt" => "Discover how professional QA testing services help UK businesses improve software quality, identify technical issues, strengthen security and deliver seamless digital experiences.",
         "date" => "December 17, 2026",

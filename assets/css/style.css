@@ -365,11 +365,12 @@ p, li {
 .contact-form-wrap { padding: 32px; border-radius: 28px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 30px 60px rgba(0,0,0,0.4), inset 0 0 20px rgba(255,255,255,0.05); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
 .contact-form, .contact-form label { display: grid; gap: 10px; }
 .contact-form { gap: 24px; }
-.form-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.contact-form, .contact-form label, .contact-form .form-row { min-width: 0; }
 .contact-form label { font-weight: 700; color: #f8fafc; font-size: 1rem; letter-spacing: 0.5px; }
 .contact-form input, .contact-form textarea { width: 100%; border: 2px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 16px 20px; font: inherit; background: rgba(0,0,0,0.4); color: #fff; transition: all 0.3s ease; font-size: 1.05rem; }
 .contact-form input:focus, .contact-form textarea:focus { border-color: #3b82f6; outline: none; background: rgba(0,0,0,0.6); box-shadow: 0 0 20px rgba(59, 130, 246, 0.3); transform: translateY(-2px); }
-.contact-form input::placeholder, .contact-form textarea::placeholder { color: rgba(255,255,255,0.4); }
+.contact-form input::placeholder, .contact-form textarea::placeholder { color: #bac9df; opacity: 1; }
 .contact-form .button-primary { background: linear-gradient(135deg, #1D4E9E 0%, #3b82f6 50%, #1D4E9E 100%) !important; background-size: 200% auto !important; color: #fff !important; border: none; box-shadow: 0 10px 30px rgba(29, 78, 158, 0.4); transition: all 0.3s ease; border-radius: 999px; font-size: 1.15rem; padding: 18px 32px; font-weight: 800; letter-spacing: 1px; animation: btnGradientShift 5s ease infinite; cursor: pointer; }
 .contact-form .button-primary:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 15px 40px rgba(59, 130, 246, 0.6); }
 .success-message { color: #4ade80; font-weight: 700; text-align: left; margin-top: 12px; font-size: 1.1rem; text-shadow: 0 0 10px rgba(74, 222, 128, 0.4); display: none; }
@@ -664,17 +665,19 @@ p, li {
     background: linear-gradient(135deg, var(--green) 0%, var(--blue) 100%);
     color: #fff;
     font-weight: 700;
-    font-size: ing: 2px;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
     text-transform: uppercase;
     z-index: 9999;
     transition: padding-right 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
     writing-mode: vertical-rl;
     text-orientation: mixed;
-    padding: 16px 10px; 0 0 8px;
+    padding: 16px 10px;
+    border-radius: 8px 0 0 8px;
     display: block;
     text-align: center;
     text-decoration: none;
-    animation: stickyGlow 0.6s infinite alternate ease-in-out;
+    box-shadow: -4px 0 14px rgba(29, 78, 158, 0.32);
 }
 .sticky-free-quote:hover {
     padding-right: 20px;
@@ -682,10 +685,6 @@ p, li {
     background: linear-gradient(135deg, var(--accent) 0%, #b31219 100%);
     animation: none;
     box-shadow: -4px 0 25px rgba(227, 30, 36, 0.6);
-}
-@keyframes stickyGlow {
-    0% { box-shadow: -4px 0 10px rgba(29, 78, 158, 0.4); transform: translateY(-50%); opacity: 1; }
-    100% { box-shadow: -6px 0 25px rgba(152, 55, 212, 0.8); transform: translateY(calc(-50% - 5px)); opacity: 0.8; }
 }
 
 @media (max-width: 991px) {
@@ -699,8 +698,8 @@ p, li {
 }
 @media (max-width: 768px) {
     .sticky-free-quote {
-        padding: 16px 8px;
-        font-size: 0.85rem;
+        padding: 12px 5px;
+        font-size: 0.75rem;
         border-radius: 6px 0 0 6px;
     }
 }
@@ -1418,11 +1417,6 @@ body:has(.blog-content-wrap) .blog-content-wrap {
     transition: all 0.3s ease;
     letter-spacing: 0.02em;
 }
-.cs-card:hover .cs-tag {
-    background: rgba(255,255,255,0.18);
-    color: #fff;
-    border-color: rgba(255,255,255,0.25);
-}
 .cs-view-all {
     text-align: center;
     margin-top: 2rem;
@@ -1471,6 +1465,75 @@ body:has(.blog-content-wrap) .blog-content-wrap {
         padding: 24px 20px 20px;
     }
     
+}
+
+/* Align the five content rows across the homepage service cards. */
+.core-service-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 clamp(16px, 2vw, 24px);
+    margin-top: 10px;
+}
+#core-services .cs-card {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    transform: none !important;
+}
+.core-service-list .cs-card-content { padding: clamp(18px, 2vw, 28px); }
+.core-service-list .cs-card-desc { color: #49586b; }
+.cs-tools-title {
+    color: #172944;
+    font-size: .875rem;
+    padding-top: 16px;
+    border-top: 1px solid #dfe6f0;
+    margin-bottom: 10px;
+}
+.core-service-list .cs-card-tags {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: minmax(2.6rem, auto);
+    align-content: start;
+    gap: 6px;
+}
+.core-service-list .cs-tag {
+    display: grid;
+    background: #eef2fb;
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    place-items: center;
+    padding: 4px 2px;
+    border-radius: 10px;
+    text-align: center;
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.core-service-list .cs-tag:is(:hover, :active) {
+    background-color: var(--tag-color, #15264f);
+    border-color: #fff;
+    color: #fff;
+}
+.core-service-list .cs-tag:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
+@media (min-width: 901px) and (max-width: 1100px), (max-width: 370px) {
+    .core-service-list .cs-card-tags { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .core-service-list .cs-tag:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+.core-service-list .cs-card:is(:hover, :active) :is(.cs-card-desc, .cs-tools-title) {
+    color: white;
+    border-color: rgba(255,255,255,.35);
+}
+@media (min-width: 901px) {
+    @supports (grid-template-rows: subgrid) {
+        #core-services .cs-card, #core-services .cs-card-content {
+            display: grid;
+            grid-row: span 5;
+            grid-template-rows: subgrid;
+            height: auto;
+        }
+    }
+}
+@media (max-width: 900px) {
+    .core-service-list { grid-template-columns: minmax(0, 1fr); gap: 20px; }
 }
 
 /* 17 Nov Blog Hero Text Section (Title & Subtitle Below Banner) */

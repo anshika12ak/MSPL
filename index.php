@@ -102,10 +102,7 @@ $testimonials = [
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="icon" href="assets/image/favicon.jpg" type="image/jpeg">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="services.css?v=<?php echo time(); ?>">
-    <link rel="stylesheet" href="princing.css?v=<?php echo time(); ?>">
-    <link rel="stylesheet" href="coreservices.css?v=<?php echo time(); ?>">
-    <link rel="stylesheet" href="assets/css/style.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="assets/css/style.css?v=<?= @filemtime(__DIR__ . '/assets/css/style.css') ?: '20261221' ?>">
     <style>
         /* Secondary/Highlight Elements */
         .popular-pill { background-color: var(--brand-secondary) !important; }

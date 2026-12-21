@@ -24,7 +24,7 @@ $heading_tag = $hero_heading_tag ?? 'h1';
     /* --- Layout & Container --- */
     .hero-wrapper {
         overflow: hidden;
-        background: linear-gradient(145deg, #020617 0%, #0f172a 40%, var(--green-dark) 100%);
+        background: linear-gradient(145deg, #020617 0%, #0f172a 40%, var(--green-dark, #153a75) 100%);
         color: #ffffff;
         font-family: 'Inter', sans-serif;
         position: relative;

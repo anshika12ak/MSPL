@@ -24,7 +24,7 @@ $categories = [
   ],
   [
     'id' => 'tech',
-    'label' => 'Recruitment Services',
+    'label' => 'Software & IT Staffing',
     'icon' => '<rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line>'
   ],
 ];
@@ -33,7 +33,7 @@ $tab_desc = [
   'web' => 'Our web and e-commerce agency transforms how clients and customers meet online - creating aesthetically functional experiences that grow your business.',
   'mktg' => 'Data-driven marketing strategies tailored for the Indian market - build your brand story and turn clicks into loyal customers.',
   'app' => 'We specialise in Flutter and React Native app development - delivering cross-platform mobile apps with native performance, beautiful UI, and end-to-end support.',
-  'tech' => 'Cutting-edge technology solutions - from custom software to AI - engineered to streamline your operations and accelerate growth.',
+  'tech' => 'Build custom software, test each release and find the people to support your IT team.',
 ];
 
 $services = [
@@ -55,6 +55,7 @@ $services = [
   'tech' => [
     ['title' => 'Custom Software Solutions', 'link' => 'custom-software', 'desc' => 'Bespoke ERP, CRM and SaaS products engineered to your exact business processes and scale effortlessly.', 'color' => '#22a84b', 'icon' => '<polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline>'],
     ['title' => 'Software Testing & QA', 'link' => 'software-testing', 'desc' => 'Full-cycle automated and manual testing, API validation, and performance audits ensuring bug-free releases.', 'color' => '#1D4E9E', 'icon' => '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>'],
+    ['title' => 'Recruitment Services', 'link' => 'recruitment-services', 'desc' => 'Find developers, testers and IT leaders through targeted searches, technical screening and interview support.', 'color' => '#1D4E9E', 'icon' => '<circle cx="10" cy="7" r="4"/><path d="M2 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2M17 4a4 4 0 0 1 0 7m2 3q4 1 4 7"/>'],
   ],
 ];
 ?>
@@ -161,8 +162,6 @@ $services = [
             .srv-hero-wrapper { padding: 80px 0 60px; }
             .srv-hero-headline { font-size: clamp(2.2rem, 6vw, 3rem); }
             .srv-category-section { padding: 28px 0; }
-            .srv-card-grid { margin-top: 30px; gap: 20px; }
-            .srv-card { padding: 24px; flex: 1 1 100% !important; max-width: 100% !important; }
             .contact-section { padding: 28px 0; }
             .contact-copy h2 { font-size: clamp(2.2rem, 6vw, 3rem); }
             .contact-form-wrap { padding: 30px 20px; }
@@ -194,20 +193,32 @@ $services = [
             max-width: 800px;
             margin: 0 auto;
         }
-        .srv-card-grid { 
-            display: flex; 
-            flex-wrap: wrap; 
-            justify-content: center; 
-            gap: 30px; 
-            margin-top: 40px; 
-            align-items: stretch;
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(16px, 2vw, 28px);
+            grid-auto-rows: 1fr;
         }
-        
+        .srv-category-section, #contact.contact-section {
+            padding: clamp(40px, 5vw, 76px) 0 !important;
+            scroll-margin-top: 88px;
+        }
+        .srv-category-section .section-heading {
+            max-width: 760px;
+            margin: 0 auto 32px;
+            text-align: center;
+        }
+        .services-grid .srv-card {
+            min-width: 0;
+            text-align: left;
+            padding: clamp(20px, 2vw, 30px);
+        }
+        .services-grid .srv-card h3 { font-size: clamp(1.1rem, 1.6vw, 1.35rem); }
+        @media (max-width: 840px) {
+            .services-grid { grid-template-columns: 1fr; grid-auto-rows: auto; }
+            .services-grid .srv-card { height: auto; }
+        }
         .srv-card {
-            flex: 0 1 calc(33.333% - 20px);
-            min-width: 300px;
-            max-width: 380px;
-            width: 100%;
             background: var(--card); border: 1px solid rgba(0, 0, 0, 0.05);
             border-radius: 24px; padding: 32px; box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05); height: 100%;
             position: relative; overflow: hidden; display: flex; flex-direction: column;
@@ -251,7 +262,41 @@ $services = [
             transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); 
         }
         .reveal.active { opacity: 1; transform: translateY(0) scale(1); }
-    </style>
+        #contact .contact-form { display: grid; gap: 18px; }
+        #contact .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+        #contact .contact-form label { display: grid; gap: 8px; min-width: 0; }
+        #contact .contact-form :is(input, select, textarea) {
+            width: 100%; min-width: 0; margin: 0; padding: 12px 14px; border-radius: 10px;
+        }
+        @media (max-width: 580px) {
+            #contact .form-row { grid-template-columns: 1fr; }
+            #contact .contact-form-wrap { padding: 20px 16px; }
+        }
+        #contact.contact-section {
+            background: linear-gradient(135deg, #101d40, #172f60) !important;
+            color: #fff;
+        }
+        #contact .section-heading .eyebrow {
+            color: #bdeaff !important;
+            background: #183963 !important;
+        }
+        #contact .contact-form-wrap { background: #142749 !important; }
+        #contact .contact-form label { color: #fff; }
+        #contact .contact-form :is(input, textarea, select) {
+            background: #091832 !important; border: 1px solid #8298bd;
+            color: #fff !important;
+            font: inherit;
+        }
+        #contact .contact-form :is(input, textarea)::placeholder {
+            color: #bac9df;
+            opacity: 1;
+        }
+        #contact .contact-form select option { color: #101d40; background: white; }
+        #contact .contact-form :is(input, textarea, select):focus {
+            outline: 2px solid #7dd3fc;
+            outline-offset: 2px;
+        }
+</style>
     <meta name="description" content="Comprehensive IT services including software development, web, mobile apps &amp; marketing.">
     <meta name="keywords" content="IT services India, software services">
     <meta name="google-site-verification" content="1SrAUt6GmwQvp5YRcm5h9gDUgdBxu4AaoeSRf5FZLLw" />
@@ -267,7 +312,7 @@ $services = [
     <div class="container" style="position: relative; z-index: 2;">
         <span class="srv-hero-badge">What We Offer</span>
         <h1 class="srv-hero-headline">Complete IT Services &amp; <br><span class="srv-hero-headline-bold">Digital Solutions</span></h1>
-        <p class="srv-hero-subtext">A complete suite of digital solutions  from responsive websites and mobile apps to cutting-edge IT services tailored to accelerate your business growth.</p> 
+        <p class="srv-hero-subtext">Explore our web, marketing, mobile and software services, or find specialists to join your IT team.</p>
     </div>
 </section>
 
@@ -295,7 +340,7 @@ $services = [
             <p><?= htmlspecialchars($cat_desc) ?></p>
         </div>
 
-        <div class="srv-card-grid text-left">
+        <div class="services-grid">
             <?php foreach ($cat_services as $i => $svc): 
                 $hover_grad = ($i % 2 === 0) ? 'linear-gradient(135deg, #1D4E9E 0%, #153a75 100%)' : 'linear-gradient(135deg, #9837d4 0%, #7528a8 100%)';
             ?>
@@ -325,12 +370,12 @@ $services = [
 </section>
 <?php endforeach; ?>
 
-<!--  Contact CTA Section >
-<section class="section contact-section" id="contact" style="position: relative; border-top: 1px solid rgba(255,255,255,0.05); padding: 60px 0;">
+<!-- Contact CTA Section -->
+<section class="section contact-section" id="contact" style="position: relative;">
     <!-- Decorative Glowing Orb -->
     <div style="position: absolute; top: 50%; right: 0; width: 800px; height: 800px; background: radial-gradient(circle, rgba(56,189,248,0.12) 0%, transparent 70%); transform: translateY(-50%); pointer-events: none; z-index: 0;"></div>
     
-    <div class="container" style="max-width: 650px; position: relative; z-index: 2;">
+    <div class="container" style="max-width: 760px !important; position: relative; z-index: 2;">
         <div class="section-heading center reveal" style="text-align: center; margin-bottom: 24px;">
             <span class="eyebrow" style="background: rgba(56,189,248,0.1); color: #38bdf8; border: 1px solid rgba(56,189,248,0.3); margin-bottom: 12px; display: inline-flex;">Ready to scale?</span>
             <h2 style="color: #ffffff; font-size: clamp(1.8rem, 4vw, 2.5rem); margin-bottom: 12px; font-weight: 800;">
@@ -348,12 +393,14 @@ $services = [
                 </div>
                 <label>Email<input type="email" name="email" placeholder="john@example.com" required></label>
                 <label>Service Required
-                    <select name="service" style="width: 100%; border: 2px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 12px 16px; font: inherit; background: rgba(0,0,0,0.4); color: #fff; transition: all 0.3s ease; font-size: 0.95rem; -webkit-appearance: none;">
-                        <option value="" disabled selected style="color: rgba(255,255,255,0.4);">Select a service...</option>
-                        <option value="web" style="color: #000;">Web Development</option>
-                        <option value="app" style="color: #000;">Mobile App Development</option>
-                        <option value="marketing" style="color: #000;">Digital Marketing</option>
-                        <option value="software" style="color: #000;">Custom Software/ERP</option>
+                    <select name="service">
+                        <option value="" disabled selected style="color: #475569;">Select a service...</option>
+                        <option value="web">Web &amp; E-Commerce</option>
+                        <option value="marketing">Marketing &amp; Branding</option>
+                        <option value="app">App Development</option>
+                        <option value="software">Software Development</option>
+                        <option value="qa">Software Testing &amp; QA</option>
+                        <option value="recruitment">Recruitment Services</option>
                         <option value="other" style="color: #000;">Other IT Solutions</option>
                     </select>
                 </label>
