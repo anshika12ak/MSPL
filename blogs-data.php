@@ -725,3 +725,14 @@ $blogs = [
         "link" => "mobile-app-development-trends-every-business-should-know-in-2026",
     ],
 ];
+
+// Cache-bust local blog images by file modification time, so a replaced banner shows up immediately everywhere.
+foreach ($blogs as &$__blog) {
+    if (empty($__blog['img']) || preg_match('#^https?://#i', $__blog['img'])) continue;
+    $__path = strtok($__blog['img'], '?');
+    $__file = __DIR__ . '/' . $__path;
+    if (file_exists($__file)) {
+        $__blog['img'] = $__path . '?v=' . filemtime($__file);
+    }
+}
+unset($__blog, $__path, $__file);

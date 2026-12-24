@@ -1,19 +1,23 @@
 <?php
+$activePage = 'blog';
 $title = 'Best Website Development Services in Australia | Mithila Softech';
 $meta_description = 'Discover the best website development services in Australia for responsive, secure and scalable business websites that drive growth with Mithila Softech.';
-$meta_keywords = 'Best Website Development Services in Australia';
+$meta_keywords = 'best website development services in Australia, website development company Australia, custom website development Australia, responsive website design Australia, e-commerce website development Australia, SEO-friendly website development, business website development services';
 $canonical = 'https://www.mithilasoftech.com/best-new-website-development-services-in-australia';
 $category = 'Technology';
 $hero_title = 'Best Website Development Services in Australia: Build a Website That Drives Business Growth';
 $hero_subtext = 'Looking for the best website development services in Australia? Discover how professional website development, responsive design, custom functionality and SEO-friendly solutions can help businesses strengthen their online presence and generate more customers.';
-$hero_bg_image = 'assets/image/blog-banners/best-new-website-development-services-in-australia.jpg';
+$hero_bg_image = 'assets/image/blog-banners/best-new-website-development-services-in-australia.jpg?v=' . (file_exists(__DIR__ . '/assets/image/blog-banners/best-new-website-development-services-in-australia.jpg') ? filemtime(__DIR__ . '/assets/image/blog-banners/best-new-website-development-services-in-australia.jpg') : '20261219');
 $hero_image_only = true;
+$hero_alt = 'Best Website Development Services in Australia | Mithila Softech';
+$featured_image = false;
+$fallbackImg = 'https://placehold.co/600x400/e5e7eb/6b7280?text=Image+Unavailable';
 
 $content_blocks = [
     ['type' => 'p', 'html' => 'In today\'s digital-first business environment, having a professional website is essential for building credibility, attracting customers and increasing revenue. Whether you operate a startup, an established company or an e-commerce business, your website often creates the first impression potential customers have of your brand.'],
-    ['type' => 'p', 'html' => 'Businesses across Australia are increasingly investing in professional web solutions to improve their digital presence and remain competitive. Choosing the <a href="https://www.mithilasoftech.com/">best website development services in Australia</a> can help businesses create websites that are visually appealing, technically strong, user-friendly and designed to support long-term growth.'],
+    ['type' => 'p', 'html' => 'Businesses across Australia are increasingly investing in professional web solutions to improve their digital presence and remain competitive. Choosing the <a href="https://www.mithilasoftech.com/" style="color: var(--blue-dark); text-decoration: underline; font-weight: 600;">best website development services in Australia</a> can help businesses create websites that are visually appealing, technically strong, user-friendly and designed to support long-term growth.'],
     ['type' => 'p', 'html' => 'A successful website is not simply about attractive layouts. It should provide a smooth user experience, load quickly, work across different devices and guide visitors towards meaningful actions.'],
-    ['type' => 'p', 'html' => '<a href="https://www.mithilasoftech.com/"><img src="assets/image/best-new-website-development-services-in-australia.png" alt="Website development services in Australia by Mithila Softech" class="blog-internal-image" width="1254" height="1254"></a>'],
+    ['type' => 'img', 'max_width' => 440, 'src' => 'assets/image/best-new-website-development-services-in-australia.png', 'alt' => 'Website development process for Australian businesses: understand your business, plan the strategy, design the website, develop the website, test and optimise, launch the website and grow your business'],
     ['type' => 'h2', 'text' => 'Why Does Your Business Need Professional Website Development?'],
     ['type' => 'p', 'html' => 'Your website acts as your digital business address. Customers frequently visit a company\'s website before making purchasing decisions, comparing services or contacting its team.'],
     ['type' => 'p', 'html' => 'A professionally developed website offers several advantages.'],
@@ -129,10 +133,10 @@ $content_blocks = [
     ['type' => 'p', 'html' => 'The right website should reflect your brand, support your business operations and provide a convenient experience for your customers.'],
     ['type' => 'p', 'html' => 'If you are planning to launch a new website or improve an existing one, Mithila Softech can help you explore suitable website development solutions.'],
     ['type' => 'p', 'html' => 'Ready to build a professional business website?'],
-    ['type' => 'p', 'html' => 'Visit <a href="https://www.mithilasoftech.com/">Mithila Softech</a> to explore its digital solutions and discuss your website development requirements.'],
+    ['type' => 'p', 'html' => 'Visit <a href="https://www.mithilasoftech.com/" style="color: var(--blue-dark); text-decoration: underline; font-weight: 600;">Mithila Softech</a> to explore its digital solutions and discuss your website development requirements.'],
     ['type' => 'h2', 'text' => 'Conclusion'],
     ['type' => 'p', 'html' => 'Investing in professional website development is an important step towards building a stronger digital presence. From custom business websites and e-commerce platforms to responsive design and SEO-friendly development, the right solution can improve customer experience and support business growth.'],
-    ['type' => 'p', 'html' => 'Choosing the <a href="https://www.mithilasoftech.com/">best website development services in Australia</a> requires evaluating technical expertise, development quality, scalability and ongoing support.'],
+    ['type' => 'p', 'html' => 'Choosing the <a href="https://www.mithilasoftech.com/" style="color: var(--blue-dark); text-decoration: underline; font-weight: 600;">best website development services in Australia</a> requires evaluating technical expertise, development quality, scalability and ongoing support.'],
     ['type' => 'p', 'html' => 'With the right development strategy and a reliable technology partner like Mithila Softech, businesses can build websites that do more than showcase their services — they can create meaningful opportunities for long-term growth.'],
     ['type' => 'h2', 'text' => 'Frequently Asked Questions (FAQs)'],
     ['type' => 'h3', 'text' => '1. What are the best website development services in Australia?'],
@@ -148,3 +152,4 @@ $content_blocks = [
 ];
 
 include 'blog-article-layout.php';
+?>

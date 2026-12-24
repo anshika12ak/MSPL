@@ -2016,3 +2016,88 @@ body:has(.blog-content-wrap) .blog-content-wrap {
         max-width: 320px;
     }
 }
+
+/* Homepage blog slider: equal image heights and aligned card content. */
+.blog-track .blog-card {
+  display: flex !important;
+  flex-direction: column !important;
+}
+.blog-track .blog-thumb-wrap.blog-thumb-wrap.blog-thumb-wrap {
+  aspect-ratio: 1920 / 600 !important;
+  height: auto !important;
+  flex: 0 0 auto;
+  border-radius: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: #ffffff !important;
+}
+.blog-track .blog-thumb-wrap.blog-thumb-wrap > a {
+  height: 100% !important;
+}
+.blog-track .blog-thumb-wrap.blog-thumb-wrap .blog-thumb {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+.blog-track .blog-content h3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: calc(1.4em * 3);
+}
+.blog-track .blog-content .blog-read {
+  margin-top: auto !important;
+}
+
+/* Blog listing page: same fixed image size for every post. */
+.blog-post-item .blog-thumb-wrap.blog-thumb-wrap.blog-thumb-wrap {
+  aspect-ratio: 1920 / 600 !important;
+  height: auto !important;
+  background: #ffffff !important;
+}
+.blog-post-item .blog-thumb-wrap.blog-thumb-wrap > a {
+  height: 100% !important;
+}
+.blog-post-item .blog-thumb-wrap.blog-thumb-wrap .blog-thumb {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border-radius: 0 !important;
+}
+
+/* Mobile: keep homepage blog slider arrows over the banner, not over the card text. */
+@media (max-width: 768px) {
+  .blog-slider-wrapper { container-type: inline-size; }
+  .blog-slider-wrapper > .scroll-btn {
+    top: calc(36px + 100cqw * 600 / 1920 / 2);
+  }
+}
+
+/* Blog listing (mobile): smaller corner badge so it doesn't cover the banner title. */
+@media (max-width: 640px) {
+  .blog-post-item .blog-category-badge {
+    top: 6px !important;
+    left: 6px !important;
+    padding: 3px 8px !important;
+    font-size: 0.65rem !important;
+    letter-spacing: 0.04em;
+    line-height: 1.5 !important;
+  }
+}
+
+/* Mobile: keep hero text clear of the fixed "Contact Us" tab, and shrink the WhatsApp button. */
+@media (max-width: 768px) {
+  .hero-wrapper .hero-container,
+  .srv-hero-wrapper > .container,
+  .inner-hero-wrapper .inner-hero-content {
+    padding-left: 28px !important;
+    padding-right: 28px !important;
+  }
+}
+@media (max-width: 640px) {
+  .whatsapp-float { width: 46px; height: 46px; bottom: 14px; right: 14px; }
+  .whatsapp-float svg { width: 26px; height: 26px; }
+}

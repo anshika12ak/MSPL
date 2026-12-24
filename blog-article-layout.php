@@ -97,7 +97,7 @@ if (empty($recent_blogs)) {
             .blog-article-hero.blog-article-hero-image-only { padding: 0 !important; margin: 0 !important; width: 100% !important; max-width: 100% !important; background: none !important; line-height: 0 !important; aspect-ratio: 16 / 5 !important; }
             .blog-hero-banner { width: 100% !important; max-width: 100% !important; height: auto !important; border-radius: 0 !important; margin: 0 !important; }
             .blog-article-hero-image-only .blog-hero-banner { width: 100% !important; max-width: 100% !important; aspect-ratio: 16 / 5 !important; object-fit: cover !important; object-position: center !important; height: 100% !important; border-radius: 0 !important; margin: 0 !important; display: block !important; }
-            .blog-hero-text-section { width: 100% !important; max-width: 100% !important; padding: 20px 14px 6px !important; text-align: center !important; }
+            .blog-hero-text-section { width: 100% !important; max-width: 100% !important; padding: 20px 28px 6px !important; text-align: center !important; }
             .blog-hero-text-section .container { width: 100% !important; max-width: 100% !important; padding: 0 !important; margin: 0 auto !important; text-align: center !important; }
             .blog-hero-text-section .blog-hero-badge { font-size: 0.8rem; padding: 4px 12px; margin: 0 auto 10px auto; }
             .blog-hero-text-section .blog-hero-title { font-size: clamp(1.4rem, 6.5vw, 1.85rem) !important; line-height: 1.25 !important; margin: 0 auto 12px auto !important; text-align: center !important; }
