@@ -88,3 +88,5 @@ accessible-website-development-australia;Why Website Accessibility;Matters for;A
 best-qa-testing-services-in-uk;Best QA Testing;Services in UK;for Quality Software;shield;Manual^Testing;Automated^Testing;Functional^Testing;Performance &^Load Testing;Security^Testing;Mobile App^Testing
 
 best-new-website-development-services-in-australia;Best Website;Development Services;in Australia;globe;Custom^Websites;Responsive^Design;Online^Stores;Technical^SEO;API^Integration;Website^Maintenance
+best-software-testing-services-in-uk;Best Software;Testing Services;in the UK;checkc;Manual^Testing;Automation^Testing;Functional^Testing;Performance^Testing;Security^Testing;API & Mobile^Testing
+best-business-software-development-services-in-uk;Best Software;Development Services;in the UK;code;Custom^Software;Web^Applications;Mobile^Apps;Enterprise^Solutions;API^Integration;Testing &^QA

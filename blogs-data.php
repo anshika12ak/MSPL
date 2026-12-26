@@ -12,6 +12,22 @@ if (!function_exists('local_blog_image')) {
 
 $blogs = [
     [
+        "title" => "Best Software Development Services in UK: A Complete Guide for Growing Businesses",
+        "excerpt" => "Explore how the best software development services in UK help businesses improve efficiency, automate operations and build scalable digital solutions.",
+        "date" => "December 26, 2026",
+        "category" => "Technology",
+        "img" => "assets/image/blog-banners/best-business-software-development-services-in-uk.jpg",
+        "link" => "best-business-software-development-services-in-uk",
+    ],
+    [
+        "title" => "Best Software Testing Services in UK: A Complete Guide for Businesses",
+        "excerpt" => "Discover how professional software testing services help UK businesses improve application performance, eliminate bugs, strengthen security, and deliver seamless digital experiences. Learn about essential testing approaches and how to choose the right software testing partner.",
+        "date" => "December 23, 2026",
+        "category" => "Technology",
+        "img" => "assets/image/blog-banners/best-software-testing-services-in-uk.jpg",
+        "link" => "best-software-testing-services-in-uk",
+    ],
+    [
         "title" => "Best Website Development Services in Australia: Build a Website That Drives Business Growth",
         "excerpt" => "Looking for the best website development services in Australia? Discover how professional website development, responsive design, custom functionality and SEO-friendly solutions can help businesses strengthen their online presence and generate more customers.",
         "date" => "December 19, 2026",
